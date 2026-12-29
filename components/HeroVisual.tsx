@@ -15,16 +15,18 @@ export default function HeroVisual() {
     const onMove = (e: PointerEvent) => {
       tx = e.clientX / innerWidth - 0.5;
       ty = e.clientY / innerHeight - 0.5;
+      if (!frame) frame = requestAnimationFrame(loop);
     };
     const loop = () => {
       x += (tx - x) * 0.06;
       y += (ty - y) * 0.06;
       el.style.setProperty("--mx", x.toFixed(4));
       el.style.setProperty("--my", y.toFixed(4));
-      frame = requestAnimationFrame(loop);
+      // Stop once the layers have caught up with the pointer.
+      const moving = Math.abs(tx - x) + Math.abs(ty - y) > 0.001;
+      frame = moving ? requestAnimationFrame(loop) : 0;
     };
-    addEventListener("pointermove", onMove);
-    frame = requestAnimationFrame(loop);
+    addEventListener("pointermove", onMove, { passive: true });
     return () => {
       removeEventListener("pointermove", onMove);
       cancelAnimationFrame(frame);
@@ -51,7 +53,7 @@ export default function HeroVisual() {
       <div className="absolute inset-0" style={layer(40)}>
         <div data-speed="-0.1" className="absolute bottom-[-2%] left-[16%] size-[62%]">
           <div className="orb grid size-full place-items-center rounded-full">
-            <Mark className="h-[60%] w-auto text-[#16181d] drop-shadow-[0_6px_12px_rgba(0,40,80,0.35)]" />
+            <Mark className="h-[60%] w-auto text-[#050608] drop-shadow-[0_6px_12px_rgba(0,40,80,0.35)]" />
           </div>
         </div>
       </div>

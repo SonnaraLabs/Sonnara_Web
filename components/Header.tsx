@@ -4,8 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav } from "@/lib/nav";
+import { site } from "@/lib/seo";
+import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
-import { Mark, iconBtn } from "./ui";
+import { iconBtn } from "./ui";
+
+// The logo already links home, so the desktop bar leaves "Home" out.
+const barNav = nav.filter((l) => l.href !== "/");
 
 const norm = (p: string) => (p.endsWith("/") ? p : p + "/");
 
@@ -34,31 +39,32 @@ export default function Header() {
   return (
     <header className="sticky top-3 z-50 -mb-[84px] h-[84px] px-3 sm:px-5">
       <div
-        className={`relative mx-auto flex h-[72px] items-center gap-4 overflow-hidden rounded-[24px] px-4 transition-all duration-500 sm:px-6 lg:px-8 ${
+        className={`relative mx-auto flex h-[72px] items-center justify-between gap-4 overflow-hidden rounded-[24px] px-4 transition-[margin,background-color,border-color,box-shadow] duration-300 sm:px-6 lg:px-8 ${
           raised
-            ? "mt-0 border border-line bg-panel/75 shadow-[0_20px_60px_-30px_rgba(10,40,80,0.45)] backdrop-blur-xl"
+            ? "mt-0 border border-line bg-panel/95 shadow-[0_12px_32px_-20px_rgba(10,40,80,0.4)] backdrop-blur-md"
             : "mt-3 border border-transparent"
         }`}
       >
         {/* scroll progress */}
         <span
           aria-hidden="true"
+          data-scroll-progress
           className={`absolute bottom-0 left-0 h-[2px] origin-left bg-accent transition-opacity ${raised ? "opacity-100" : "opacity-0"}`}
-          style={{ width: "100%", transform: "scaleX(var(--scroll-progress, 0))" }}
+          style={{ width: "100%", transform: "scaleX(0)" }}
         />
 
-        <Link href="/" aria-label="Sonnara Labs home" className={`${iconBtn} shrink-0`}>
-          <Mark className="h-7 w-auto" />
+        <Link href="/" aria-label="Sonnara Labs home" className="shrink-0 rounded-xl">
+          <Logo compact />
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
-          {nav.map((l) => (
+        <nav aria-label="Primary" className="hidden items-center gap-1 min-[1080px]:flex">
+          {barNav.map((l) => (
             <Link
               key={l.href}
               href={l.href}
               aria-current={isActive(l.href) ? "page" : undefined}
-              className={`relative rounded-full px-3.5 py-2 text-sm transition ${
-                isActive(l.href) ? "bg-card text-ink" : "text-ink/70 hover:bg-card hover:text-ink"
+              className={`relative rounded-full px-3.5 py-2 text-[15px] transition-colors ${
+                isActive(l.href) ? "bg-card text-ink" : "text-ink hover:bg-card"
               }`}
             >
               {l.label}
@@ -66,10 +72,10 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <Link
             href="/contact/"
-            className="group hidden h-10 items-center gap-6 rounded-full bg-card pl-5 pr-3 text-sm text-muted transition hover:bg-ink hover:text-panel sm:inline-flex"
+            className="group hidden h-10 items-center gap-3 rounded-full bg-ink pl-5 pr-4 text-sm text-panel transition-colors hover:bg-accent hover:text-[#050608] sm:inline-flex"
           >
             Start a project
             <svg
@@ -83,7 +89,7 @@ export default function Header() {
           <ThemeToggle />
           <button
             type="button"
-            className={`${iconBtn} lg:hidden`}
+            className={`${iconBtn} min-[1080px]:hidden`}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -98,7 +104,7 @@ export default function Header() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="mx-auto mt-2 rounded-[24px] border border-line bg-panel/90 p-3 shadow-xl backdrop-blur-xl lg:hidden"
+        className="mx-auto mt-2 rounded-[24px] border border-line bg-panel p-3 shadow-xl min-[1080px]:hidden"
       >
         <nav aria-label="Mobile" className="flex flex-col" data-stagger="40">
           {[...nav, { href: "/contact/", label: "Start a project" }].map((l, i) => (
@@ -114,6 +120,9 @@ export default function Header() {
             </Link>
           ))}
         </nav>
+        <a href={`mailto:${site.email}`} className="mt-2 block border-t border-line px-4 pb-2 pt-4 text-base text-ink">
+          {site.email}
+        </a>
       </div>
     </header>
   );

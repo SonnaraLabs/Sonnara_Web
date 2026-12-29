@@ -28,7 +28,7 @@ There are no tests and no linter. Run `npm run build` before committing, then ch
 - `lib/content.ts`: services, work, process, industries, values and other shared copy.
 - `lib/service-pages.ts`: search title, description, H1 and questions for each `/expertise/<id>/` page.
 - `lib/nav.ts`: header navigation, also used by the sitemap.
-- `lib/seo.ts`: site name and URL, `pageMeta()` and `breadcrumbs()`.
+- `lib/seo.ts`: site name, URL and contact email, `pageMeta()` and `breadcrumbs()`.
 - `app/*/page.tsx`: headings and copy used on one page only.
 
 **Adding or renaming a service:** the `id` in `services` must have a matching key in `servicePages`, or the build fails. The page, footer link and sitemap entry follow automatically. The contact form's `serviceOptions` in `components/InquiryForm.tsx` is a separate list; update it by hand.
@@ -57,6 +57,7 @@ There are no tests and no linter. Run `npm run build` before committing, then ch
 - `.reveal`, `.reveal-img` and `<Words>` start hidden and are shown by `components/Reveal.tsx`. Put `data-stagger="80"` on a parent to animate its children in turn.
 - Wrap above-the-fold sections in `.hero-in`, so they animate with CSS and don't wait for JavaScript.
 - `data-speed` (parallax) writes an inline `transform` and measures the parent element. Put it on a wrapper, never on a `.reveal` element.
+- Animate only `transform` and `opacity`. No animated or per-element `filter: blur()`, and no `backdrop-filter` on moving elements; they make scrolling stutter.
 - Lenis controls scrolling. Don't add CSS `scroll-behavior: smooth`.
 - Keep the `prefers-reduced-motion` handling working in anything new.
 - When a heading uses the decorative `<O />`, hide that text with `aria-hidden` and add an `sr-only` copy.
@@ -67,6 +68,6 @@ Pushing to `main` is meant to update the live site through Cloudflare (see READM
 
 ## Not finished yet
 
-- The inquiry form sends nothing. It only prepares a summary for the visitor to copy.
-- There is no email address, phone number, privacy policy or terms page.
+- The inquiry form sends nothing itself. It prepares a summary that the visitor opens in their email app or copies.
+- There is no phone number, privacy policy or terms page.
 - The founder's name and title on the About page need confirming.

@@ -50,6 +50,8 @@ const jsonLd = {
       logo: abs("/icon.png"),
       image: abs("/images/social.jpg"),
       slogan: site.tagline,
+      email: site.email,
+      contactPoint: { "@type": "ContactPoint", contactType: "sales", email: site.email, areaServed: ["Kenya", "East Africa", "Central Africa"], availableLanguage: "en" },
       description: "Software studio building microfinance, CRM, hospital, hotel and payment systems.",
       areaServed: ["Kenya", "East Africa", "Central Africa"],
       knowsAbout: services.map((s) => s.title),
@@ -67,7 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={jsonLd} />
         {/* Content fades in with JavaScript; show it plainly when scripts are off. */}
         <noscript>
-          <style>{`.reveal,.reveal-img,.words .w>span{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}`}</style>
+          <style>{`.reveal,.reveal-img,.words .w>span{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
         </noscript>
       </head>
       <body className="bg-page font-sans text-ink antialiased">
@@ -78,8 +80,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* soft gradient backdrop */}
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
           <i className="blob -left-40 -top-40 size-[640px] bg-accent/35 dark:bg-accent/20" />
-          <i className="blob -right-32 top-1/3 size-[560px] bg-sky-200/70 [animation-delay:-8s] dark:bg-blue-600/20" />
-          <i className="blob -bottom-48 left-1/3 size-[520px] bg-cyan-100/80 [animation-delay:-14s] dark:bg-cyan-500/10" />
+          <i className="blob -right-32 top-1/3 size-[560px] bg-sky-200/70 dark:bg-blue-600/20" />
+          <i className="blob -bottom-48 left-1/3 size-[520px] bg-cyan-100/80 dark:bg-cyan-500/10" />
         </div>
 
         <SmoothScroll />

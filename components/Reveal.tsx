@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 /**
  * Scroll-triggered entrances. Watches the DOM, so content from client-side page changes is picked up too.
- *  .reveal        fade + rise + un-blur
+ *  .reveal        fade + rise
  *  .reveal-img    image unmasks from a rounded inset
  *  .words         headings built with <Words>, each word slides up in turn
  *  [data-stagger] children of this element animate one after another

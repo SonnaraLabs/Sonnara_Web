@@ -90,7 +90,7 @@ export default function ExpertisePage() {
               </ul>
             </div>
             <div className="reveal flex flex-col rounded-3xl bg-ink p-6 text-panel sm:p-8">
-              <p className="mb-5 text-[13px] text-panel/60">Ideal for</p>
+              <p className="mb-5 text-[13px] text-panel/75">Ideal for</p>
               <ul className="flex flex-wrap gap-2">
                 {s.bestFor.map((c) => (
                   <li key={c} className="rounded-full border border-panel/20 px-3 py-1.5 text-[13px]">

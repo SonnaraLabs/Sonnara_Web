@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, site } from "@/lib/seo";
 import InquiryForm from "@/components/InquiryForm";
 import Words from "@/components/Words";
 import { NumRow, O, card, panel } from "@/components/ui";
@@ -40,7 +40,20 @@ export default function ContactPage() {
             <p className="reveal mt-8 max-w-md text-[15px] leading-relaxed text-muted">
               Tell us what your business needs. We’ll help you find the simplest way to get there.
             </p>
-            <div className="mt-10 grid gap-3" data-stagger="100">
+            <a
+              href={`mailto:${site.email}`}
+              className={`reveal ${card} group mt-8 flex items-center justify-between gap-4 hover:bg-accent-soft`}
+            >
+              <span>
+                <span className="block text-[13px] text-muted">Prefer email? Write to us</span>
+                <span className="mt-1 block text-xl tracking-[-0.01em] sm:text-2xl">{site.email}</span>
+              </span>
+              <span aria-hidden="true" className="transition group-hover:translate-x-1">
+                →
+              </span>
+            </a>
+            <p className="reveal mb-4 mt-10 text-[13px] text-muted">What happens next</p>
+            <div className="grid gap-3" data-stagger="80">
               {nextSteps.map((s, i) => (
                 <div key={s.title} className={`reveal ${card} flex gap-5`}>
                   <NumRow n={pad(i)} />

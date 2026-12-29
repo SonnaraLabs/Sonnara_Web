@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 /**
  * Card row that glides left as the page scrolls down (desktop / fine pointer).
@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 export default function CardStrip({ children, label }: { children: React.ReactNode; label: string }) {
   const wrap = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
-  const [bar, setBar] = useState({ size: 0.3, left: 0 });
+  const bar = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const w = wrap.current!;
@@ -28,21 +28,32 @@ export default function CardStrip({ children, label }: { children: React.ReactNo
         const start = Math.max(0, top - innerHeight);
         const end = top + w.offsetHeight * 0.6;
         const target = Math.min(1, Math.max(0, (scrollY - start) / Math.max(1, end - start)));
-        current += (target - current) * 0.09; // ease toward target for a buttery glide
+        current += (target - current) * 0.14; // ease toward target
         if (Math.abs(target - current) < 0.0005) current = target;
         t.style.transform = `translate3d(${(-current * max).toFixed(1)}px,0,0)`;
         progress = current;
       } else {
         progress = max > 0 ? w.scrollLeft / max : 0;
       }
-      setBar((b) => {
-        const left = progress * (1 - size);
-        return Math.abs(b.left - left) < 0.001 && b.size === size ? b : { size, left };
-      });
+      if (bar.current) {
+        bar.current.style.width = `${size * 100}%`;
+        bar.current.style.transform = `translateX(${(size > 0 ? (progress * (1 - size)) / size : 0) * 100}%)`;
+      }
       frame = requestAnimationFrame(loop);
     };
-    frame = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(frame);
+    // Runs only while the row is near the screen.
+    const io = new IntersectionObserver(
+      ([e]) => {
+        cancelAnimationFrame(frame);
+        if (e.isIntersecting) frame = requestAnimationFrame(loop);
+      },
+      { rootMargin: "150px 0px" }
+    );
+    io.observe(w);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
@@ -60,8 +71,8 @@ export default function CardStrip({ children, label }: { children: React.ReactNo
       </div>
       <div className="relative mt-5 h-[3px] overflow-hidden rounded-full bg-line" aria-hidden="true">
         <span
-          className="absolute inset-y-0 rounded-full bg-ink/70"
-          style={{ width: `${bar.size * 100}%`, left: `${bar.left * 100}%` }}
+          ref={bar}
+          className="absolute inset-y-0 left-0 w-[30%] rounded-full bg-ink"
         />
       </div>
     </div>

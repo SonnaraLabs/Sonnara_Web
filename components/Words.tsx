@@ -8,7 +8,7 @@ export default function Words({ text, delay = 0 }: { text: string; delay?: numbe
       {words.map((w, i) => (
         <Fragment key={i}>
           <span className="w">
-            <span style={{ transitionDelay: `${delay + i * 55}ms`, animationDelay: `${delay + i * 55}ms` }}>{w}</span>
+            <span style={{ transitionDelay: `${delay + i * 40}ms`, animationDelay: `${delay + i * 40}ms` }}>{w}</span>
           </span>
           {i < words.length - 1 ? " " : null}
         </Fragment>

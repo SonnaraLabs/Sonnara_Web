@@ -4,6 +4,7 @@ export const site = {
   name: "Sonnara Labs",
   url: process.env.SITE_URL ?? "https://sonnaralabs.com",
   tagline: "Software, finely crafted",
+  email: "hello@sonnaralabs.com",
 };
 
 export const abs = (path: string) => new URL(path, site.url).toString();

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { asset, srcSet } from "@/lib/asset";
 import Words from "./Words";
+import { site } from "@/lib/seo";
 import { panel, pillBtn } from "./ui";
 
 /** Top panel for inner pages: breadcrumb, big word-by-word title, lede and a parallax image. */
@@ -98,7 +99,7 @@ export function CtaPanel({ title = "Let’s build something that lasts." }: { ti
     <section className="relative overflow-hidden rounded-[28px] bg-ink p-8 text-panel sm:p-14 lg:p-20">
       <div aria-hidden="true" className="absolute -right-24 -top-24 size-[420px] rounded-full bg-accent/40 blur-3xl" />
       <div aria-hidden="true" className="orb absolute -bottom-20 right-[8%] hidden size-56 rounded-full opacity-80 lg:block" />
-      <p className="reveal relative mb-6 text-[13px] text-panel/60">Your next system starts here</p>
+      <p className="reveal relative mb-6 text-[13px] text-panel/75">Your next system starts here</p>
       <h2 className="relative max-w-4xl text-[clamp(2.4rem,6vw,5.4rem)] font-normal leading-[1.02] tracking-[-0.04em]">
         <Words text={title} />
       </h2>
@@ -112,9 +113,9 @@ export function CtaPanel({ title = "Let’s build something that lasts." }: { ti
             ↗
           </span>
         </Link>
-        <p className="max-w-sm text-sm text-panel/60">
-          Tell us what your business needs. We’ll help you find the simplest way to get there.
-        </p>
+        <a href={`mailto:${site.email}`} className="text-base text-panel underline decoration-panel/40 underline-offset-4 hover:decoration-panel">
+          {site.email}
+        </a>
       </div>
     </section>
   );

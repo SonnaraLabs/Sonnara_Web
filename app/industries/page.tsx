@@ -56,7 +56,7 @@ export default function IndustriesPage() {
               </ul>
               <Link
                 href="/contact/"
-                className="reveal group/link mt-auto inline-flex items-center gap-2 pt-10 text-sm text-ink/80 hover:text-ink"
+                className="reveal group/link mt-auto inline-flex items-center gap-2 pt-10 text-sm text-ink hover:text-ink"
               >
                 Talk to us about your project
                 <span aria-hidden="true" className="transition group-hover/link:translate-x-1">

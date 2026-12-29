@@ -30,7 +30,7 @@ export default function ApproachPage() {
           {process.map((p, i) => (
             <li key={p.title} className="reveal">
               <a href={`#stage-${i + 1}`} className="group block rounded-2xl bg-card px-1 py-3 text-center transition hover:bg-ink hover:text-panel sm:p-5">
-                <span className="block text-xs text-muted group-hover:text-panel/60">{pad(i)}</span>
+                <span className="block text-xs text-muted group-hover:text-panel/75">{pad(i)}</span>
                 <span className="mt-1 block text-[13px] sm:text-xl">{p.title}</span>
               </a>
             </li>

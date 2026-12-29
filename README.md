@@ -31,6 +31,6 @@ Hosted on Cloudflare Pages. Connect this repository with build command `npm run 
 
 ## Before launch
 
-- Connect the inquiry form. It prepares a summary to copy and sends nothing yet.
-- Add an email address, phone number, privacy policy and terms.
+- Connect the inquiry form. It prepares a summary to email or copy; the site sends nothing itself.
+- Add a phone number, privacy policy and terms.
 - Check the About page, especially the founder's name and title.

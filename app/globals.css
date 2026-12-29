@@ -25,9 +25,9 @@
   --page: #e8f1f7;
   --panel: #ffffff;
   --card: #f3f5f7;
-  --ink: #16181d;
-  --muted: #5f6672;
-  --line: #e3e6ea;
+  --ink: #050608;
+  --muted: #434954;
+  --line: #dce0e6;
   --accent: #12b3f5;
   --accent-soft: #c8eefd;
 }
@@ -37,8 +37,8 @@
   --page: #06090e;
   --panel: #0d1117;
   --card: #161b23;
-  --ink: #eef1f5;
-  --muted: #8c96a6;
+  --ink: #f8fafc;
+  --muted: #a9b3c1;
   --line: #252c37;
   --accent: #22bdf8;
   --accent-soft: rgba(18, 179, 245, 0.22);
@@ -66,35 +66,32 @@
 /* ---- pieces that are clearer as plain CSS than as utilities ---- */
 
 /* ---- Scroll reveals (toggled by components/Reveal.tsx) ----
-   Entrance uses `transform`/`opacity`/`filter` with a per-item --d delay;
+   Entrance uses only `transform`/`opacity`, which the GPU handles without repainting, with a per-item --d delay;
    hover effects use `translate`/`scale`, so they stay instant. */
 .reveal {
   opacity: 0;
-  transform: translateY(36px);
-  filter: blur(8px);
+  transform: translateY(20px);
   transition:
-    opacity 1s var(--ease-out-expo) var(--d, 0ms),
-    transform 1s var(--ease-out-expo) var(--d, 0ms),
-    filter 1s var(--ease-out-expo) var(--d, 0ms),
-    translate 0.5s var(--ease-out-expo),
-    scale 0.5s var(--ease-out-expo),
-    background-color 0.35s,
-    box-shadow 0.5s,
+    opacity 0.7s var(--ease-out-expo) var(--d, 0ms),
+    transform 0.7s var(--ease-out-expo) var(--d, 0ms),
+    translate 0.35s var(--ease-out-expo),
+    scale 0.35s var(--ease-out-expo),
+    background-color 0.25s,
+    box-shadow 0.35s,
     border-color 0.35s;
 }
 .reveal.is-visible {
   opacity: 1;
   transform: none;
-  filter: none;
 }
 
 .reveal-img {
-  clip-path: inset(14% 10% 14% 10% round 28px);
-  transition: clip-path 1.3s var(--ease-out-expo) var(--d, 0ms);
+  clip-path: inset(6% 4% 6% 4% round 28px);
+  transition: clip-path 0.9s var(--ease-out-expo) var(--d, 0ms);
 }
 .reveal-img img {
-  scale: 1.25;
-  transition: scale 1.6s var(--ease-out-expo) var(--d, 0ms);
+  scale: 1.08;
+  transition: scale 1s var(--ease-out-expo) var(--d, 0ms);
 }
 .reveal-img.is-visible {
   clip-path: inset(0 0 0 0 round 24px);
@@ -112,9 +109,9 @@
 }
 .words .w > span {
   display: inline-block;
-  transform: translateY(105%) rotate(4deg);
+  transform: translateY(105%);
   transform-origin: left bottom;
-  transition: transform 1s var(--ease-out-expo);
+  transition: transform 0.8s var(--ease-out-expo);
 }
 .words.is-visible .w > span {
   transform: none;
@@ -122,29 +119,27 @@
 
 /* Above the fold (.hero-in): animate with pure CSS so nothing waits for JavaScript */
 .hero-in .reveal {
-  animation: revealIn 1s var(--ease-out-expo) var(--d, 0ms) both;
+  animation: revealIn 0.7s var(--ease-out-expo) var(--d, 0ms) both;
 }
 .hero-in .words .w > span {
-  animation: wordIn 1s var(--ease-out-expo) both;
+  animation: wordIn 0.8s var(--ease-out-expo) both;
 }
 .hero-in .reveal-img {
-  animation: imgIn 1.3s var(--ease-out-expo) 0.2s both;
+  animation: imgIn 0.9s var(--ease-out-expo) 0.1s both;
 }
 @keyframes revealIn {
   from {
     opacity: 0;
-    transform: translateY(36px);
-    filter: blur(8px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
 @keyframes wordIn {
   from {
-    transform: translateY(105%) rotate(4deg);
+    transform: translateY(105%);
   }
   to {
     transform: none;
@@ -152,7 +147,7 @@
 }
 @keyframes imgIn {
   from {
-    clip-path: inset(14% 10% 14% 10% round 28px);
+    clip-path: inset(6% 4% 6% 4% round 28px);
   }
   to {
     clip-path: inset(0 0 0 0 round 24px);
@@ -164,12 +159,12 @@
 
 /* Page enter (app/template.tsx) */
 .page-enter {
-  animation: pageIn 0.8s var(--ease-out-expo) both;
+  animation: pageIn 0.45s var(--ease-out-expo) both;
 }
 @keyframes pageIn {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(10px);
   }
 }
 
@@ -195,17 +190,12 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Soft gradient backdrop behind the floating panels */
+/* Soft gradient backdrop behind the floating panels. Kept still: moving a large blur makes scrolling stutter. */
 .blob {
   position: absolute;
   border-radius: 9999px;
   filter: blur(90px);
-  animation: drift 22s ease-in-out infinite;
-}
-@keyframes drift {
-  50% {
-    transform: translate(60px, 40px) scale(1.1);
-  }
+  will-change: transform; /* own layer, painted once */
 }
 
 /* Glass orb holding the logo mark */
@@ -213,12 +203,11 @@ html.lenis body {
   background:
     radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 32%),
     radial-gradient(circle at 70% 80%, rgba(18, 179, 245, 0.45), rgba(18, 179, 245, 0) 55%),
-    radial-gradient(circle at 50% 50%, rgba(220, 235, 250, 0.35), rgba(160, 190, 220, 0.25) 70%, rgba(120, 150, 190, 0.45));
+    radial-gradient(circle at 50% 50%, rgba(226, 239, 251, 0.82), rgba(176, 208, 236, 0.74) 70%, rgba(130, 165, 205, 0.8));
   box-shadow:
     inset -18px -22px 40px rgba(40, 80, 130, 0.35),
     inset 14px 16px 30px rgba(255, 255, 255, 0.7),
     0 40px 80px -30px rgba(10, 60, 110, 0.55);
-  backdrop-filter: blur(6px) saturate(160%);
   animation: bob 7s ease-in-out infinite;
 }
 @keyframes bob {

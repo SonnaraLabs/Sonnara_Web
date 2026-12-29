@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useRef, useState } from "react";
+import { site } from "@/lib/seo";
 import { pillBtn } from "./ui";
 
 const serviceOptions = [
@@ -17,7 +18,7 @@ const timelineOptions = ["As soon as possible", "Within 1 month", "Within 3 mont
 const field =
   "w-full rounded-2xl border border-transparent bg-panel px-4 py-3 text-[15px] text-ink outline-none transition placeholder:text-muted/70 focus:border-accent focus:ring-4 focus:ring-accent/15";
 const labelCls =
-  "flex flex-col gap-2 text-xs text-muted [&.is-invalid]:text-red-500 [&.is-invalid>*]:border-red-500";
+  "flex flex-col gap-2 text-[13px] text-ink [&.is-invalid]:text-red-500 [&.is-invalid>*]:border-red-500";
 
 export default function InquiryForm() {
   const [status, setStatus] = useState("");
@@ -142,11 +143,19 @@ export default function InquiryForm() {
         <h2 id="dialog-title" className="mb-3 text-3xl tracking-tight">
           Your brief is ready.
         </h2>
-        <p className="mb-4 text-sm text-muted">Nothing has been sent yet. Copy the summary below to share it with Sonnara Labs.</p>
+        <p className="mb-4 text-sm text-muted">Nothing has been sent yet. Open it in your email app and press send, or copy it and email it to {site.email}.</p>
         <textarea value={summary} rows={10} readOnly aria-label="Prepared inquiry summary" className={`${field} mb-5 bg-card text-sm`} />
-        <button className={pillBtn} type="button" onClick={copy}>
-          {copied ? "Copied ✓" : "Copy inquiry"}
-        </button>
+        <div className="flex flex-wrap gap-3">
+          <a
+            className="inline-flex items-center rounded-full bg-ink px-5 py-2.5 text-sm text-panel transition-colors hover:bg-accent hover:text-[#050608]"
+            href={`mailto:${site.email}?subject=${encodeURIComponent("Project inquiry")}&body=${encodeURIComponent(summary.replace(/\r?\n/g, "\r\n"))}`}
+          >
+            Open in email
+          </a>
+          <button className={pillBtn} type="button" onClick={copy}>
+            {copied ? "Copied ✓" : "Copy inquiry"}
+          </button>
+        </div>
       </dialog>
     </>
   );

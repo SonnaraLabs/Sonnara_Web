@@ -17,7 +17,7 @@ export default function Home() {
       <section aria-labelledby="hero-title" className={`${panel} hero-in overflow-hidden !pt-32 lg:!pt-36`}>
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_minmax(300px,400px)]">
           <div className="relative z-10">
-            <p className="reveal mb-6 text-[13px] text-ink/80">Microfinance, CRM, hospital, hotel &amp; payment systems</p>
+            <p className="reveal mb-6 text-[13px] text-ink">Microfinance, CRM, hospital, hotel &amp; payment systems</p>
             <h1 id="hero-title" className="text-[clamp(2.7rem,6.2vw,5.6rem)] font-normal leading-[1.02] tracking-[-0.04em]">
               <span aria-hidden="true" className="reveal inline-block whitespace-nowrap">
                 S<O />ftware,
@@ -27,7 +27,7 @@ export default function Home() {
               <span className="font-light" aria-hidden="true">–</span>
               <Words text="Finely Crafted" delay={250} />
             </h1>
-            <p className="reveal mt-8 max-w-md text-sm leading-relaxed text-ink/80 [--d:500ms]">
+            <p className="reveal mt-8 max-w-md text-sm leading-relaxed text-ink [--d:500ms]">
               We build the serious systems that lenders, hospitals, hotels and growing companies run on, with a goldsmith’s
               attention to detail.
             </p>
@@ -35,7 +35,7 @@ export default function Home() {
               <Link className={pillBtn} href="/contact/">
                 Start a project
               </Link>
-              <Link className="group inline-flex items-center gap-2 text-sm text-ink/80 hover:text-ink" href="/expertise/">
+              <Link className="group inline-flex items-center gap-2 text-sm text-ink hover:text-ink" href="/expertise/">
                 Explore our expertise
                 <span aria-hidden="true" className="transition group-hover:translate-x-1">
                   →
@@ -58,11 +58,9 @@ export default function Home() {
                 className={`reveal ${card} group flex w-[280px] shrink-0 flex-col gap-4 hover:-translate-y-1.5 hover:shadow-xl sm:w-[340px]`}
               >
                 <NumRow n={pad(i)} tag={s.short} />
-                {i % 3 === 0 ? (
-                  <img src={asset(s.img)} srcSet={srcSet(s.img)} sizes="(min-width: 1024px) 60vw, 100vw" alt="" loading="lazy" className="aspect-[16/7] w-full rounded-xl object-cover object-left" />
-                ) : null}
-                <span className={`${i % 3 === 0 ? "" : "mt-8 "}text-2xl leading-tight tracking-[-0.02em]`}>{s.title}</span>
-                {i % 3 !== 0 && <span className="text-[13px] leading-relaxed text-muted">{s.tagline}</span>}
+                <img src={asset(s.img)} srcSet={srcSet(s.img)} sizes="340px" alt="" loading="lazy" className="aspect-[16/8] w-full rounded-xl object-cover object-left" />
+                <span className="text-2xl leading-tight tracking-[-0.02em]">{s.title}</span>
+                <span className="text-sm leading-relaxed text-muted">{s.tagline}</span>
                 <span className="mt-auto flex items-center gap-2 pt-2 text-xs text-muted transition group-hover:text-accent">
                   Learn more <span aria-hidden="true">→</span>
                 </span>

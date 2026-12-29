@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import InquiryForm from "@/components/InquiryForm";
 import Words from "@/components/Words";
 import { NumRow, O, card, panel } from "@/components/ui";
 import { nextSteps } from "@/lib/content";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Start a project" };
+export const metadata: Metadata = pageMeta({
+  title: "Start a Software Project",
+  description: "Tell Sonnara Labs what your business needs. We will ask the right questions and give you a clear scope, timeline and cost before work begins.",
+  path: "/contact/",
+});
 
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 

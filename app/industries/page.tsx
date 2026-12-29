@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Words from "@/components/Words";
 import { CtaPanel, PageHero } from "@/components/blocks";
 import { panel } from "@/components/ui";
-import { asset } from "@/lib/asset";
+import { asset, srcSet } from "@/lib/asset";
 import { industries } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Industries" };
+export const metadata: Metadata = pageMeta({
+  title: "Software for Lenders, Hospitals, Hotels & Retail",
+  description: "Software for microfinance institutions, SACCOs, hospitals, hotels, forex bureaus, retailers and growing companies across East and Central Africa.",
+  path: "/industries/",
+});
 
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 
@@ -26,7 +31,7 @@ export default function IndustriesPage() {
           <div className="grid lg:grid-cols-2">
             <figure className={`reveal-img relative min-h-[320px] overflow-hidden lg:min-h-[520px] ${i % 2 ? "lg:order-2" : ""}`}>
               <div data-speed="-0.1" className="absolute -inset-y-[15%] inset-x-0">
-                <img src={asset(it.img)} alt={it.alt} loading="lazy" className="size-full object-cover object-left" />
+                <img src={asset(it.img)} srcSet={srcSet(it.img)} sizes="(min-width: 1024px) 60vw, 100vw" alt={it.alt} loading="lazy" className="size-full object-cover object-left" />
               </div>
               <span className="absolute left-5 top-5 rounded-full bg-black/40 px-4 py-2 text-xs text-white backdrop-blur-md">
                 {pad(i)} / {pad(industries.length - 1)}

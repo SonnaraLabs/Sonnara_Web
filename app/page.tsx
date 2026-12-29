@@ -5,7 +5,7 @@ import HeroVisual from "@/components/HeroVisual";
 import Words from "@/components/Words";
 import { CtaPanel, ExploreLink, Marquee, SectionHead } from "@/components/blocks";
 import { NumRow, O, card, panel, pillBtn } from "@/components/ui";
-import { asset } from "@/lib/asset";
+import { asset, srcSet } from "@/lib/asset";
 import { disciplines, industries, process, services, values, work } from "@/lib/content";
 
 const pad = (n: number) => String(n + 1).padStart(2, "0");
@@ -54,12 +54,12 @@ export default function Home() {
             {services.map((s, i) => (
               <Link
                 key={s.id}
-                href={`/expertise/#${s.id}`}
+                href={`/expertise/${s.id}/`}
                 className={`reveal ${card} group flex w-[280px] shrink-0 flex-col gap-4 hover:-translate-y-1.5 hover:shadow-xl sm:w-[340px]`}
               >
                 <NumRow n={pad(i)} tag={s.short} />
                 {i % 3 === 0 ? (
-                  <img src={asset(s.img)} alt="" loading="lazy" className="aspect-[16/7] w-full rounded-xl object-cover object-left" />
+                  <img src={asset(s.img)} srcSet={srcSet(s.img)} sizes="(min-width: 1024px) 60vw, 100vw" alt="" loading="lazy" className="aspect-[16/7] w-full rounded-xl object-cover object-left" />
                 ) : null}
                 <span className={`${i % 3 === 0 ? "" : "mt-8 "}text-2xl leading-tight tracking-[-0.02em]`}>{s.title}</span>
                 {i % 3 !== 0 && <span className="text-[13px] leading-relaxed text-muted">{s.tagline}</span>}
@@ -93,7 +93,7 @@ export default function Home() {
           <figure className="reveal-img relative min-h-[340px] overflow-hidden rounded-3xl">
             <div data-speed="-0.1" className="absolute -inset-y-[15%] inset-x-0">
               <img
-                src={asset("/images/team_meeting.webp")}
+                src={asset("/images/team_meeting.webp")} srcSet={srcSet("/images/team_meeting.webp")} sizes="(min-width: 1024px) 60vw, 100vw"
                 alt="Team collaborating around a whiteboard in a modern office"
                 loading="lazy"
                 className="size-full object-cover"
@@ -161,7 +161,7 @@ export default function Home() {
               <NumRow n={pad(i)} tag={w.kicker} />
               <span className={`relative block overflow-hidden rounded-2xl ${w.wide ? "aspect-[21/9]" : "aspect-[4/3]"}`}>
                 <img
-                  src={asset(w.img)}
+                  src={asset(w.img)} srcSet={srcSet(w.img)} sizes="(min-width: 1024px) 60vw, 100vw"
                   alt={w.alt}
                   loading="lazy"
                   className="size-full object-cover object-left transition duration-[1.2s] group-hover:scale-105"
@@ -209,7 +209,7 @@ export default function Home() {
       <section aria-label="Philosophy" className="relative grid min-h-[75vh] place-items-center overflow-hidden rounded-[28px] p-8 text-white">
         <div data-speed="-0.2" className="absolute -inset-y-[20%] inset-x-0 -z-10">
           <img
-            src={asset("/images/mountain_sunset.webp")}
+            src={asset("/images/mountain_sunset.webp")} srcSet={srcSet("/images/mountain_sunset.webp")} sizes="(min-width: 1024px) 60vw, 100vw"
             alt="Mountain silhouettes beneath a glowing sunset sky"
             loading="lazy"
             className="size-full object-cover"
@@ -241,7 +241,7 @@ export default function Home() {
               className={`reveal group ${card} relative overflow-hidden hover:-translate-y-1.5`}
             >
               <img
-                src={asset(it.img)}
+                src={asset(it.img)} srcSet={srcSet(it.img)} sizes="(min-width: 1024px) 60vw, 100vw"
                 alt=""
                 loading="lazy"
                 className="absolute inset-0 size-full object-cover object-left opacity-0 transition duration-700 group-hover:scale-105 group-hover:opacity-100"

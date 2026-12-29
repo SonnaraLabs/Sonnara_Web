@@ -1,17 +1,19 @@
 import Link from "next/link";
-import { asset } from "@/lib/asset";
+import { asset, srcSet } from "@/lib/asset";
 import Words from "./Words";
 import { panel, pillBtn } from "./ui";
 
 /** Top panel for inner pages: breadcrumb, big word-by-word title, lede and a parallax image. */
 export function PageHero({
   crumb,
+  parent,
   title,
   lede,
   image,
   alt,
 }: {
   crumb: string;
+  parent?: [href: string, label: string];
   title: string;
   lede: string;
   image: string;
@@ -24,6 +26,14 @@ export function PageHero({
           Home
         </Link>
         <span aria-hidden="true">/</span>
+        {parent && (
+          <>
+            <Link href={parent[0]} className="hover:text-ink">
+              {parent[1]}
+            </Link>
+            <span aria-hidden="true">/</span>
+          </>
+        )}
         <span className="text-ink">{crumb}</span>
       </p>
       <div className="grid items-end gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
@@ -34,7 +44,7 @@ export function PageHero({
       </div>
       <figure className="reveal-img relative mt-12 aspect-[16/9] overflow-hidden rounded-3xl sm:aspect-[21/8]">
         <div data-speed="-0.12" className="absolute -inset-y-[12%] inset-x-0">
-          <img src={asset(image)} alt={alt} className="size-full object-cover" />
+          <img src={asset(image)} srcSet={srcSet(image)} sizes="(min-width: 1024px) 60vw, 100vw" alt={alt} fetchPriority="high" className="size-full object-cover" />
         </div>
       </figure>
     </section>

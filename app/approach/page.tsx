@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Words from "@/components/Words";
 import { CtaPanel, PageHero, SectionHead } from "@/components/blocks";
 import { NumRow, card, panel } from "@/components/ui";
 import { differences, process } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Approach" };
+export const metadata: Metadata = pageMeta({
+  title: "How We Build Software, Step by Step",
+  description: "Listen, design, build, launch, refine. Five clear stages with regular demos, an agreed scope and support after your system goes live.",
+  path: "/approach/",
+});
 
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 

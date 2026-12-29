@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Words from "@/components/Words";
 import { CtaPanel, PageHero, SectionHead } from "@/components/blocks";
 import { Mark, NumRow, card, panel } from "@/components/ui";
-import { asset } from "@/lib/asset";
+import { asset, srcSet } from "@/lib/asset";
 import { differences, values } from "@/lib/content";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = pageMeta({
+  title: "About Sonnara Labs, a Software Studio in East Africa",
+  description: "Sonnara Labs is an independent software studio named after the Swahili word for goldsmith. See how we think, what we value and who builds your system.",
+  path: "/about/",
+});
 
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 
@@ -49,7 +54,7 @@ export default function AboutPage() {
         <div className="grid gap-4 lg:grid-cols-[1.1fr_1fr]">
           <figure className="reveal-img relative min-h-[420px] overflow-hidden rounded-3xl">
             <div data-speed="-0.12" className="absolute -inset-y-[15%] inset-x-0">
-              <img src={asset("/images/glass_tower.webp")} alt="Glass office tower reflecting clouds" className="size-full object-cover" />
+              <img src={asset("/images/glass_tower.webp")} srcSet={srcSet("/images/glass_tower.webp")} sizes="(min-width: 1024px) 60vw, 100vw" alt="Glass office tower reflecting clouds" className="size-full object-cover" />
             </div>
           </figure>
           <div className={`reveal ${card} flex flex-col sm:p-10`}>

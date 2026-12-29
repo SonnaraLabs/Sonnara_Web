@@ -4,7 +4,10 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import SmoothScroll from "@/components/SmoothScroll";
+import JsonLd from "@/components/JsonLd";
 import { asset } from "@/lib/asset";
+import { services } from "@/lib/content";
+import { abs, pageMeta, site } from "@/lib/seo";
 import "./globals.css";
 
 // Fonts are bundled with the site, so builds and visitors never depend on an outside font service.
@@ -15,20 +18,15 @@ const outfit = localFont({ src: "./fonts/outfit.woff2", weight: "100 900", varia
 const manrope = localFont({ src: "./fonts/manrope.woff2", weight: "200 800", variable: "--font-manrope", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL ?? "https://sonnaralabs.com"),
-  title: {
-    default: "Sonnara Labs | Software, finely crafted",
-    template: "%s | Sonnara Labs",
-  },
-  description:
-    "Sonnara Labs builds microfinance, CRM, hospital, hotel and payment systems for organizations across East and Central Africa.",
+  metadataBase: new URL(site.url),
+  ...pageMeta({
+    title: "Sonnara Labs | Microfinance, CRM & Business Software in Kenya",
+    description:
+      "Sonnara Labs builds microfinance, CRM, hospital, hotel and payment systems for organizations in Kenya and across East and Central Africa.",
+    path: "/",
+  }),
+  applicationName: site.name,
   icons: { icon: asset("/icon.png"), apple: asset("/icon.png") },
-  openGraph: {
-    title: "Sonnara Labs: Software, finely crafted",
-    description: "Microfinance, CRM, hospital, hotel and payment systems, made with care.",
-    type: "website",
-    images: [asset("/images/social.png")],
-  },
 };
 
 export const viewport: Viewport = {
@@ -43,11 +41,22 @@ const themeScript = `(function(){try{var t=localStorage.getItem('sl-theme');if(!
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Sonnara Labs",
-  slogan: "Software, finely crafted",
-  description:
-    "Software studio building microfinance, CRM, hospital, hotel and payment systems.",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": abs("/#organization"),
+      name: site.name,
+      url: abs("/"),
+      logo: abs("/icon.png"),
+      image: abs("/images/social.jpg"),
+      slogan: site.tagline,
+      description: "Software studio building microfinance, CRM, hospital, hotel and payment systems.",
+      areaServed: ["Kenya", "East Africa", "Central Africa"],
+      knowsAbout: services.map((s) => s.title),
+      sameAs: ["https://github.com/SonnaraLabs"],
+    },
+    { "@type": "WebSite", "@id": abs("/#website"), name: site.name, url: abs("/"), inLanguage: "en", publisher: { "@id": abs("/#organization") } },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -55,7 +64,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${outfit.variable} ${manrope.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <JsonLd data={jsonLd} />
+        {/* Content fades in with JavaScript; show it plainly when scripts are off. */}
+        <noscript>
+          <style>{`.reveal,.reveal-img,.words .w>span{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}`}</style>
+        </noscript>
       </head>
       <body className="bg-page font-sans text-ink antialiased">
         <a href="#main" className="fixed -top-20 left-4 z-[100] rounded-xl bg-accent px-4 py-2 text-white focus:top-4">

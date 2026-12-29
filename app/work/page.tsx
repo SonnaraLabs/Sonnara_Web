@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { CtaPanel, Marquee, PageHero, SectionHead } from "@/components/blocks";
 import { NumRow, card, panel } from "@/components/ui";
-import { asset } from "@/lib/asset";
+import { asset, srcSet } from "@/lib/asset";
 import { formats, work } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Work" };
+export const metadata: Metadata = pageMeta({
+  title: "Business Systems We Build",
+  description: "Loan management, CRM, payments, hospital, hotel, e-commerce and API projects: see the kinds of business software Sonnara Labs designs and builds.",
+  path: "/work/",
+});
 
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 
@@ -39,7 +44,7 @@ export default function WorkPage() {
                 }`}
               >
                 <img
-                  src={asset(w.img)}
+                  src={asset(w.img)} srcSet={srcSet(w.img)} sizes="(min-width: 1024px) 60vw, 100vw"
                   alt={w.alt}
                   loading="lazy"
                   className="absolute inset-0 size-full object-cover object-left transition duration-[1.4s] group-hover:!scale-105"

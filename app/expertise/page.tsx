@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Words from "@/components/Words";
 import { CtaPanel, PageHero } from "@/components/blocks";
 import { panel } from "@/components/ui";
-import { asset } from "@/lib/asset";
+import { asset, srcSet } from "@/lib/asset";
 import { services } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Expertise" };
+export const metadata: Metadata = pageMeta({
+  title: "Custom Software Development Services",
+  description: "Microfinance and CRM software, hospital and hotel systems, payment integration, web platforms and support, all designed and built by one team.",
+  path: "/expertise/",
+});
 
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 
@@ -56,7 +61,7 @@ export default function ExpertisePage() {
             </div>
             <figure className={`reveal-img relative min-h-[360px] overflow-hidden rounded-3xl ${i % 2 ? "lg:order-1" : ""}`}>
               <div data-speed="-0.1" className="absolute -inset-y-[15%] inset-x-0">
-                <img src={asset(s.img)} alt={s.alt} loading="lazy" className="size-full object-cover object-left" />
+                <img src={asset(s.img)} srcSet={srcSet(s.img)} sizes="(min-width: 1024px) 60vw, 100vw" alt={s.alt} loading="lazy" className="size-full object-cover object-left" />
               </div>
             </figure>
           </div>
@@ -94,10 +99,10 @@ export default function ExpertisePage() {
                 ))}
               </ul>
               <Link
-                href="/contact/"
+                href={`/expertise/${s.id}/`}
                 className="group mt-auto inline-flex items-center gap-2 pt-8 text-sm text-panel/80 hover:text-panel"
               >
-                Discuss your project
+                See {s.title}
                 <span aria-hidden="true" className="transition group-hover:translate-x-1">
                   →
                 </span>

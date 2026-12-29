@@ -14,7 +14,7 @@ export default function Footer() {
         ["/industries/", "Industries"],
       ],
     },
-    { title: "Expertise", links: services.map((s) => [`/expertise/#${s.id}`, s.title]) },
+    { title: "Expertise", links: services.map((s) => [`/expertise/${s.id}/`, s.title]) },
     {
       title: "Connect",
       links: [

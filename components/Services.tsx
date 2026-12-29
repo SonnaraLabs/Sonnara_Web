@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { services } from "@/lib/content";
 
@@ -42,13 +43,16 @@ export default function Services() {
               <div className="overflow-hidden">
                 <div className="px-6 pb-6 sm:pl-[4.6rem]">
                   <p className="mb-4 text-sm leading-relaxed text-muted">{s.detail}</p>
-                  <ul className="flex flex-wrap gap-2">
+                  <ul className="mb-5 flex flex-wrap gap-2">
                     {s.items.map((it) => (
                       <li key={it} className="rounded-full border border-line bg-panel px-3 py-1.5 text-xs">
                         {it}
                       </li>
                     ))}
                   </ul>
+                  <Link href={`/expertise/${s.id}/`} tabIndex={open ? undefined : -1} className="text-sm text-ink underline-offset-4 hover:underline">
+                    See {s.title} →
+                  </Link>
                 </div>
               </div>
             </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { asset } from "@/lib/asset";
+import { asset, srcSet } from "@/lib/asset";
 import { Mark } from "./ui";
 
 /** Mirror panel + accent disc + glass orb, each layer drifting with the pointer at a different depth. */
@@ -40,7 +40,7 @@ export default function HeroVisual() {
       <div className="absolute inset-0" style={layer(-24)}>
         <div data-speed="0.08" className="absolute right-4 top-0 h-[78%] w-[62%]">
           <div className="size-full overflow-hidden rounded-sm shadow-[0_30px_60px_-30px_rgba(10,40,80,0.5)] [transform:perspective(900px)_rotateY(-14deg)]">
-            <img src={asset("/images/glass_tower.webp")} alt="" className="size-full object-cover opacity-90 saturate-[0.6]" />
+            <img src={asset("/images/glass_tower.webp")} srcSet={srcSet("/images/glass_tower.webp")} sizes="260px" alt="" className="size-full object-cover opacity-90 saturate-[0.6]" />
             <div className="absolute inset-0 bg-gradient-to-br from-white/70 via-white/10 to-transparent dark:from-white/20" />
           </div>
         </div>

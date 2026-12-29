@@ -1,6 +1,6 @@
 /* All site copy lives here. No clients, results or credentials are invented. */
 
-export const disciplines = ["Microfinance", "CRM", "Hospitals", "Hotels", "Payments", "ERP"];
+export const disciplines = ["Microfinance", "CRM", "AI workflows", "Hospitals", "Hotels", "Payments", "ERP"];
 
 export const services = [
   {
@@ -35,6 +35,23 @@ export const services = [
     capabilities: ["Contacts & customer history", "Sales pipeline & quotations", "Tasks, reminders & follow-ups", "Invoicing & accounting links", "Inventory & purchasing", "Staff records & approvals"],
     deliverables: ["Custom CRM or ERP", "Sales & performance dashboards", "Email & SMS notifications", "Role-based access", "Imported customer data", "Staff training"],
     bestFor: ["Growing sales teams", "Multi-branch companies", "Replacing several disconnected tools", "Outgrown off-the-shelf software"],
+  },
+  {
+    id: "ai",
+    short: "Automate",
+    title: "AI Workflows & Integration",
+    tagline: "Routine work handled, with your people in charge.",
+    img: "/images/ai.webp",
+    alt: "Illustration of an AI workflow reading an invoice and waiting for approval",
+    items: ["Document reading", "AI assistants", "Workflow automation"],
+    detail:
+      "AI prepares the work and your team makes the decisions that matter. Every step is recorded, unclear cases go to a person and you can switch any part off.",
+    intro:
+      "A lot of the working day goes into reading, sorting, copying and replying. We build AI workflows that take on that routine work and connect them to the systems you already use, so your team doesn’t have to learn another tool.",
+    capabilities: ["Finding the right tasks to automate", "Reading invoices, forms & IDs", "Sorting & drafting replies", "Assistants that answer from your own documents", "Summaries & report drafts", "Connecting AI to your CRM, ERP or database", "Approval steps & activity logs"],
+    deliverables: ["Workflow map", "Trial on your own examples", "Working AI workflow", "Integration with your systems", "Accuracy & cost reports", "Staff training & usage guide"],
+    bestFor: ["Teams buried in paperwork", "Busy customer support", "Adding AI to an existing system", "Repeated manual data entry"],
+    note: "AI can make mistakes. We test it on your own examples first and keep a person in charge of decisions about money, health or credit.",
   },
   {
     id: "systems",
@@ -130,6 +147,14 @@ export const work = [
     text: "Payment flows that record every transaction once and match it to the right invoice.",
   },
   {
+    img: "/images/ai.webp",
+    alt: "Illustration of an AI workflow reading an invoice and waiting for approval",
+    kicker: "AI workflows",
+    title: "The paperwork, already prepared.",
+    tags: "Documents · Assistants · Approvals",
+    text: "AI reads incoming documents, fills in the details and passes them to the right person to approve.",
+  },
+  {
     img: "/images/health.webp",
     alt: "Illustration of a hospital ward overview",
     kicker: "Healthcare systems",
@@ -175,6 +200,9 @@ export const formats = [
   "Loan management",
   "SACCO systems",
   "CRM",
+  "AI assistants",
+  "Document reading",
+  "Workflow automation",
   "ERP",
   "Hospital management",
   "Hotel management",

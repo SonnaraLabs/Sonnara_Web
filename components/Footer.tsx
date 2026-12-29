@@ -21,7 +21,7 @@ export default function Footer() {
             <Logo />
           </Link>
           <p className="mt-6 max-w-xs text-[15px] leading-relaxed text-muted">
-            Microfinance, CRM, hospital, hotel and payment systems for organizations in Kenya and across East and Central Africa.
+            Microfinance, CRM, hospital, hotel and payment systems, and AI workflows, for organizations in Kenya and across East and Central Africa.
           </p>
         </div>
         {cols.map((col) => (

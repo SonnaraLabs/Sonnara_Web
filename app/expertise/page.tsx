@@ -9,7 +9,7 @@ import { services } from "@/lib/content";
 
 export const metadata: Metadata = pageMeta({
   title: "Custom Software Development Services",
-  description: "Microfinance and CRM software, hospital and hotel systems, payment integration, web platforms and support, all designed and built by one team.",
+  description: "Microfinance and CRM software, AI workflows, hospital and hotel systems, payments, web platforms and support, all designed and built by one team.",
   path: "/expertise/",
 });
 
@@ -21,7 +21,7 @@ export default function ExpertisePage() {
       <PageHero
         crumb="Expertise"
         title="One workshop. Every layer."
-        lede="Design, code, payments and servers under one roof, so the system you planned is the system you get."
+        lede="Design, code, AI, payments and servers under one roof, so the system you planned is the system you get."
         image="/images/infrastructure.webp"
         alt="Illustration of an application connected to a database, queue and monitoring"
       />

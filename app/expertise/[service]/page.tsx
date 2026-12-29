@@ -96,7 +96,7 @@ export default async function ServicePage({ params }: Props) {
 
       <section className={panel}>
         <h2 className="reveal mb-8 text-3xl tracking-[-0.03em]">Works well with</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5" data-stagger="70">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-stagger="70">
           {others.map((o, i) => (
             <Link key={o.id} href={`/expertise/${o.id}/`} className={`reveal ${card} flex min-h-[170px] flex-col hover:-translate-y-1.5 hover:bg-accent-soft`}>
               <NumRow n={String(i + 1).padStart(2, "0")} />

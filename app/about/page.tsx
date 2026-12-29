@@ -20,7 +20,7 @@ export default function AboutPage() {
       <PageHero
         crumb="About"
         title="We make software the way goldsmiths make rings."
-        lede="Sonnara Labs is an independent software studio. We design, build and look after core systems, from microfinance and CRM to hospitals and hotels, for organizations across East and Central Africa."
+        lede="Sonnara Labs is an independent software studio. We design, build and look after core systems, from microfinance and CRM to hospitals, hotels and AI workflows, for organizations across East and Central Africa."
         image="/images/team_meeting.webp"
         alt="Team collaborating around a whiteboard in a modern office"
       />

@@ -20,6 +20,17 @@ export const servicePages: Record<string, { title: string; description: string; 
       { q: "Will it work on phones?", a: "Yes. The system runs in a web browser, so your team can use it on a phone, tablet or computer." },
     ],
   },
+  ai: {
+    title: "AI Workflow Automation & Integration in Kenya",
+    description: "AI workflows for businesses in Kenya and East Africa: document reading, assistants and automation, connected to your CRM, ERP and existing systems.",
+    h1: "AI workflows, built into your systems.",
+    faqs: [
+      { q: "Can you add AI to the software we already use?", a: "Often, yes. If your system has an API or a database we can safely reach, we can connect AI to it without replacing it. We check this before quoting." },
+      { q: "What happens when the AI gets something wrong?", a: "We plan for it. Unclear cases go to a person, important steps need approval and every action is recorded, so mistakes can be found and corrected." },
+      { q: "Is our data safe?", a: "We agree with you which data the AI may use, where it is processed and how long it is kept. We share only what each task needs, and we explain the terms of any outside AI provider before you decide." },
+      { q: "How do we know it is worth the cost?", a: "We start with one task and a small trial on your own examples. You see the accuracy, the time saved and the running cost before deciding whether to go further." },
+    ],
+  },
   systems: {
     title: "Hospital & Hotel Management Systems in Kenya",
     description: "Hospital and hotel management systems for Kenya and East Africa: patient records, wards, pharmacy, bookings, restaurant billing and clear reports.",

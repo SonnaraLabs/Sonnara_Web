@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   ...pageMeta({
     title: "Sonnara Labs | Microfinance, CRM & Business Software in Kenya",
     description:
-      "Sonnara Labs builds microfinance, CRM, hospital, hotel and payment systems for organizations in Kenya and across East and Central Africa.",
+      "Sonnara Labs builds microfinance, CRM, hospital, hotel and payment systems and AI workflows for organizations in Kenya, East and Central Africa.",
     path: "/",
   }),
   applicationName: site.name,
@@ -52,7 +52,7 @@ const jsonLd = {
       slogan: site.tagline,
       email: site.email,
       contactPoint: { "@type": "ContactPoint", contactType: "sales", email: site.email, areaServed: ["Kenya", "East Africa", "Central Africa"], availableLanguage: "en" },
-      description: "Software studio building microfinance, CRM, hospital, hotel and payment systems.",
+      description: "Software studio building microfinance, CRM, hospital, hotel and payment systems, and AI workflows.",
       areaServed: ["Kenya", "East Africa", "Central Africa"],
       knowsAbout: services.map((s) => s.title),
       sameAs: ["https://github.com/SonnaraLabs"],

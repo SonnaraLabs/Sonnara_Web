@@ -38,6 +38,7 @@ There are no tests and no linter. Run `npm run build` before committing, then ch
 ## Copy rules
 
 - Never invent clients, results, testimonials or credentials. Product screens are illustrations with sample data; keep saying so.
+- For AI services, promise no accuracy figures or savings, and keep saying that people approve important decisions.
 - Plain, calm English in short sentences, with British spelling except "organization".
 
 ## Styling

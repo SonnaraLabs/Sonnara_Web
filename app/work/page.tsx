@@ -8,11 +8,14 @@ import { formats, work } from "@/lib/content";
 
 export const metadata: Metadata = pageMeta({
   title: "Business Systems We Build",
-  description: "Loan management, CRM, payments, hospital, hotel, e-commerce and API projects: see the kinds of business software Sonnara Labs designs and builds.",
+  description: "Loan management, CRM, AI workflows, payments, hospital, hotel, e-commerce and API projects: see the kinds of business software Sonnara Labs designs and builds.",
   path: "/work/",
 });
 
 const pad = (n: number) => String(n + 1).padStart(2, "0");
+
+// Full-width cards keep the two-column grid free of gaps.
+const isWide = (i: number) => i === 0 || i === 3 || i === work.length - 1;
 
 export default function WorkPage() {
   return (
@@ -28,19 +31,19 @@ export default function WorkPage() {
       <section className={panel}>
         <SectionHead
           label="What we make"
-          title="Eight kinds of system, made to measure."
+          title="Nine kinds of system, made to measure."
           lede="Each one shows a type of project we take from first conversation to launch and support."
         />
         <div className="grid gap-4 md:grid-cols-2">
           {work.map((w, i) => (
             <article
               key={w.title}
-              className={`reveal group ${card} flex flex-col gap-5 ${i === 0 ? "md:col-span-2" : ""} ${i === 3 ? "md:col-span-2" : ""}`}
+              className={`reveal group ${card} flex flex-col gap-5 ${isWide(i) ? "md:col-span-2" : ""}`}
             >
               <NumRow n={pad(i)} tag={w.kicker} />
               <div
                 className={`reveal-img relative overflow-hidden rounded-2xl ${
-                  i === 0 || i === 3 ? "aspect-[4/3] sm:aspect-[21/9]" : "aspect-[4/3]"
+                  isWide(i) ? "aspect-[4/3] sm:aspect-[21/9]" : "aspect-[4/3]"
                 }`}
               >
                 <img
@@ -62,7 +65,7 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <Marquee items={["Microfinance", "CRM", "Payments", "Hospitals", "Hotels", "ERP"]} />
+      <Marquee items={["Microfinance", "CRM", "AI workflows", "Payments", "Hospitals", "Hotels", "ERP"]} />
 
       <section className={panel}>
         <SectionHead

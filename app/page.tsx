@@ -17,7 +17,7 @@ export default function Home() {
       <section aria-labelledby="hero-title" className={`${panel} hero-in overflow-hidden !pt-32 lg:!pt-36`}>
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_minmax(300px,400px)]">
           <div className="relative z-10">
-            <p className="reveal mb-6 text-[13px] text-ink">Microfinance, CRM, hospital, hotel &amp; payment systems</p>
+            <p className="reveal mb-6 text-[13px] text-ink">Microfinance, CRM, hospital, hotel &amp; payment systems, with AI built in</p>
             <h1 id="hero-title" className="text-[clamp(2.7rem,6.2vw,5.6rem)] font-normal leading-[1.02] tracking-[-0.04em]">
               <span aria-hidden="true" className="reveal inline-block whitespace-nowrap">
                 S<O />ftware,
@@ -127,7 +127,7 @@ export default function Home() {
               <span className="sr-only">Every layer, done well.</span>
             </h2>
             <p className="reveal mt-6 max-w-md text-[15px] leading-relaxed text-muted">
-              Design, code, payments and servers under one roof. The people who plan your system are the ones who build
+              Design, code, AI, payments and servers under one roof. The people who plan your system are the ones who build
               it and look after it.
             </p>
             <div className="reveal mt-8">

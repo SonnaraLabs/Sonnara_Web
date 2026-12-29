@@ -7,6 +7,7 @@ import { pillBtn } from "./ui";
 const serviceOptions = [
   "Microfinance or lending system",
   "CRM or business system",
+  "AI workflow or integration",
   "Hospital or hotel system",
   "Payments & integrations",
   "Web platform or online shop",

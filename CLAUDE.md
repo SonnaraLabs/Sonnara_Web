@@ -69,6 +69,6 @@ Pushing to `main` is meant to update the live site through Cloudflare (see READM
 
 ## Not finished yet
 
-- The inquiry form sends nothing itself. It prepares a summary that the visitor opens in their email app or copies.
+- The inquiry form posts to the back office (Sonnara HQ) when `NEXT_PUBLIC_INQUIRY_URL` is set at build time. Without it, or if sending fails, it prepares a summary that the visitor opens in their email app or copies. The variable isn't set for the live site until the back office is online.
 - There is no phone number, privacy policy or terms page.
 - The founder's name and title on the About page need confirming.

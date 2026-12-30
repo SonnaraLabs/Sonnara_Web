@@ -18,7 +18,7 @@ const serviceOptions = [
 const timelineOptions = ["As soon as possible", "Within 1 month", "Within 3 months", "More than 3 months", "Exploring options"];
 
 /** The back office's address for new inquiries. Without it, visitors send the prepared text by email themselves. */
-const endpoint = process.env.NEXT_PUBLIC_INQUIRY_URL;
+const endpoint = process.env.NEXT_PUBLIC_INQUIRY_URL || "https://hq.sonnaralabs.com/api/inquiry";
 
 const field =
   "w-full rounded-2xl border border-transparent bg-panel px-4 py-3 text-[15px] text-ink outline-none transition placeholder:text-muted/70 focus:border-accent focus:ring-4 focus:ring-accent/15";

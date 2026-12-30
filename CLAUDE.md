@@ -70,6 +70,6 @@ Pushing to `main` is meant to update the live site through Cloudflare (see READM
 
 ## Not finished yet
 
-- The inquiry form posts to the back office (Sonnara HQ) when `NEXT_PUBLIC_INQUIRY_URL` is set at build time. Without it, or if sending fails, it prepares a summary that the visitor opens in their email app or copies. The variable isn't set for the live site until the back office is online.
+- The inquiry form posts to the back office at hq.sonnaralabs.com, which only accepts it from the live site. If sending fails, as it always does on localhost, the form prepares a summary that the visitor opens in their email app or copies. `NEXT_PUBLIC_INQUIRY_URL` overrides the address at build time.
 - There is no phone number, privacy policy or terms page.
 - The founder's name and title on the About page need confirming.

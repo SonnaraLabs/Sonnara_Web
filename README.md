@@ -31,6 +31,5 @@ Hosted on Cloudflare Pages. Connect this repository with build command `npm run 
 
 ## Before launch
 
-- Put Sonnara HQ online, then set the build variable `NEXT_PUBLIC_INQUIRY_URL` to its `/api/inquiry` address. Until then the form prepares a summary to email or copy.
 - Add a phone number, privacy policy and terms.
 - Check the About page, especially the founder's name and title.

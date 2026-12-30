@@ -1,3 +1,4 @@
+import { ArrowRight, ArrowUpRight, ChevronRight, Mail } from "lucide-react";
 import Link from "next/link";
 import { asset, srcSet } from "@/lib/asset";
 import Words from "./Words";
@@ -26,13 +27,13 @@ export function PageHero({
         <Link href="/" className="hover:text-ink">
           Home
         </Link>
-        <span aria-hidden="true">/</span>
+        <ChevronRight aria-hidden="true" className="size-3.5" />
         {parent && (
           <>
             <Link href={parent[0]} className="hover:text-ink">
               {parent[1]}
             </Link>
-            <span aria-hidden="true">/</span>
+            <ChevronRight aria-hidden="true" className="size-3.5" />
           </>
         )}
         <span className="text-ink">{crumb}</span>
@@ -86,9 +87,7 @@ export function ExploreLink({ href, children }: { href: string; children: React.
   return (
     <Link href={href} className={`group ${pillBtn}`}>
       {children}
-      <span aria-hidden="true" className="transition group-hover:translate-x-1">
-        →
-      </span>
+      <ArrowRight aria-hidden="true" className="size-4 shrink-0 transition group-hover:translate-x-1" />
     </Link>
   );
 }
@@ -109,11 +108,10 @@ export function CtaPanel({ title = "Let’s build something that lasts." }: { ti
           className="group inline-flex items-center gap-3 rounded-full bg-panel px-6 py-3.5 text-sm text-ink transition hover:scale-[1.03]"
         >
           Start a project
-          <span aria-hidden="true" className="transition group-hover:rotate-45">
-            ↗
-          </span>
+          <ArrowUpRight aria-hidden="true" className="size-4 transition group-hover:rotate-45" />
         </Link>
-        <a href={`mailto:${site.email}`} className="text-base text-panel underline decoration-panel/40 underline-offset-4 hover:decoration-panel">
+        <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2.5 text-base text-panel underline decoration-panel/40 underline-offset-4 hover:decoration-panel">
+          <Mail aria-hidden="true" className="size-[18px]" strokeWidth={1.7} />
           {site.email}
         </a>
       </div>

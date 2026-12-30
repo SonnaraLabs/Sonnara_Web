@@ -1,8 +1,9 @@
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { CtaPanel, Marquee, PageHero, SectionHead } from "@/components/blocks";
-import { NumRow, card, panel } from "@/components/ui";
+import { IconRow, card, panel } from "@/components/ui";
 import { asset, srcSet } from "@/lib/asset";
 import { formats, work } from "@/lib/content";
 
@@ -11,8 +12,6 @@ export const metadata: Metadata = pageMeta({
   description: "Loan management, CRM, AI workflows, payments, hospital, hotel, e-commerce and API projects: see the kinds of business software Sonnara Labs designs and builds.",
   path: "/work/",
 });
-
-const pad = (n: number) => String(n + 1).padStart(2, "0");
 
 // Full-width cards keep the two-column grid free of gaps.
 const isWide = (i: number) => i === 0 || i === 3 || i === work.length - 1;
@@ -40,7 +39,7 @@ export default function WorkPage() {
               key={w.title}
               className={`reveal group ${card} flex flex-col gap-5 ${isWide(i) ? "md:col-span-2" : ""}`}
             >
-              <NumRow n={pad(i)} tag={w.kicker} />
+              <IconRow icon={w.icon} tag={w.kicker} />
               <div
                 className={`reveal-img relative overflow-hidden rounded-2xl ${
                   isWide(i) ? "aspect-[4/3] sm:aspect-[21/9]" : "aspect-[4/3]"
@@ -87,8 +86,9 @@ export default function WorkPage() {
           <p className="max-w-xl text-[15px] leading-relaxed text-muted">
             Client case studies will be published here once the clients concerned have approved them.
           </p>
-          <Link href="/contact/" className="shrink-0 text-sm text-ink underline-offset-4 hover:underline">
-            Ask about relevant work →
+          <Link href="/contact/" className="group inline-flex shrink-0 items-center gap-2 text-sm text-ink underline-offset-4 hover:underline">
+            Ask about relevant work
+            <ArrowRight aria-hidden="true" className="size-4 shrink-0 transition group-hover:translate-x-1" />
           </Link>
         </div>
       </section>

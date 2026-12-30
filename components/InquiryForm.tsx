@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRight, Check, CircleCheck, Copy, Mail, X } from "lucide-react";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { site } from "@/lib/seo";
 import { pillBtn } from "./ui";
@@ -106,6 +107,7 @@ export default function InquiryForm() {
   if (sentTo)
     return (
       <div className="flex flex-col items-start gap-4 rounded-3xl bg-card p-7 sm:p-10">
+        <CircleCheck aria-hidden="true" className="size-10 text-accent" strokeWidth={1.5} />
         <h2 ref={thanksRef} tabIndex={-1} className="text-3xl tracking-tight text-ink outline-none">
           Thank you. We have your message.
         </h2>
@@ -179,7 +181,8 @@ export default function InquiryForm() {
             {status}
           </p>
           <button className={pillBtn} type="submit" disabled={sending}>
-            {sending ? "Sending…" : endpoint ? "Send inquiry" : "Prepare inquiry"} <span aria-hidden="true">↗</span>
+            {sending ? "Sending…" : endpoint ? "Send inquiry" : "Prepare inquiry"}
+            <ArrowUpRight aria-hidden="true" className="size-4" />
           </button>
         </div>
       </form>
@@ -193,9 +196,9 @@ export default function InquiryForm() {
           type="button"
           aria-label="Close dialog"
           onClick={() => dialogRef.current?.close()}
-          className="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-card text-xl"
+          className="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-card"
         >
-          ×
+          <X aria-hidden="true" className="size-[18px]" />
         </button>
         <p className="mb-3 text-[13px] text-muted">Inquiry prepared</p>
         <h2 id="dialog-title" className="mb-3 text-3xl tracking-tight">
@@ -205,13 +208,15 @@ export default function InquiryForm() {
         <textarea value={summary} rows={10} readOnly aria-label="Prepared inquiry summary" className={`${field} mb-5 bg-card text-sm`} />
         <div className="flex flex-wrap gap-3">
           <a
-            className="inline-flex items-center rounded-full bg-ink px-5 py-2.5 text-sm text-panel transition-colors hover:bg-accent hover:text-[#050608]"
+            className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm text-panel transition-colors hover:bg-accent hover:text-[#050608]"
             href={`mailto:${site.email}?subject=${encodeURIComponent("Project inquiry")}&body=${encodeURIComponent(summary.replace(/\r?\n/g, "\r\n"))}`}
           >
+            <Mail aria-hidden="true" className="size-4" />
             Open in email
           </a>
           <button className={pillBtn} type="button" onClick={copy}>
-            {copied ? "Copied ✓" : "Copy inquiry"}
+            {copied ? <Check aria-hidden="true" className="size-4" /> : <Copy aria-hidden="true" className="size-4" />}
+            {copied ? "Copied" : "Copy inquiry"}
           </button>
         </div>
       </dialog>

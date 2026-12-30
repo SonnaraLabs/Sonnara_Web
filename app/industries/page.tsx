@@ -1,9 +1,10 @@
+import { ArrowRight, Check } from "lucide-react";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Words from "@/components/Words";
 import { CtaPanel, PageHero } from "@/components/blocks";
-import { panel } from "@/components/ui";
+import { IconTile } from "@/components/ui";
 import { asset, srcSet } from "@/lib/asset";
 import { industries } from "@/lib/content";
 
@@ -12,8 +13,6 @@ export const metadata: Metadata = pageMeta({
   description: "Software for microfinance institutions, SACCOs, hospitals, hotels, forex bureaus, retailers and growing companies across East and Central Africa.",
   path: "/industries/",
 });
-
-const pad = (n: number) => String(n + 1).padStart(2, "0");
 
 export default function IndustriesPage() {
   return (
@@ -33,12 +32,11 @@ export default function IndustriesPage() {
               <div data-speed="-0.1" className="absolute -inset-y-[15%] inset-x-0">
                 <img src={asset(it.img)} srcSet={srcSet(it.img)} sizes="(min-width: 1024px) 60vw, 100vw" alt={it.alt} loading="lazy" className="size-full object-cover object-left" />
               </div>
-              <span className="absolute left-5 top-5 rounded-full bg-black/40 px-4 py-2 text-xs text-white backdrop-blur-md">
-                {pad(i)} / {pad(industries.length - 1)}
-              </span>
             </figure>
             <div className="flex flex-col p-6 sm:p-10 lg:p-14">
-              <p className="reveal mb-6 text-[13px] text-muted">Sector {pad(i)}</p>
+              <span className="reveal mb-6">
+                <IconTile icon={it.icon} />
+              </span>
               <h2 className="text-[clamp(2rem,3.6vw,3.2rem)] font-normal leading-[1.05] tracking-[-0.035em]">
                 <Words text={it.title} />
               </h2>
@@ -49,7 +47,7 @@ export default function IndustriesPage() {
               <ul className="mt-8 grid gap-2 sm:grid-cols-2" data-stagger="70">
                 {it.work.map((w) => (
                   <li key={w} className="reveal flex items-center gap-3 rounded-2xl bg-card px-4 py-3 text-sm">
-                    <span className="size-1.5 shrink-0 rounded-full bg-accent" />
+                    <Check aria-hidden="true" className="size-[18px] shrink-0 text-accent" />
                     {w}
                   </li>
                 ))}
@@ -59,9 +57,7 @@ export default function IndustriesPage() {
                 className="reveal group/link mt-auto inline-flex items-center gap-2 pt-10 text-sm text-ink hover:text-ink"
               >
                 Talk to us about your project
-                <span aria-hidden="true" className="transition group-hover/link:translate-x-1">
-                  →
-                </span>
+                <ArrowRight aria-hidden="true" className="size-4 shrink-0 transition group-hover/link:translate-x-1" />
               </Link>
             </div>
           </div>

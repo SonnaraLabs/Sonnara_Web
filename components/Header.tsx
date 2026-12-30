@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRight, Mail } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -78,13 +79,7 @@ export default function Header() {
             className="group hidden h-10 items-center gap-3 rounded-full bg-ink pl-5 pr-4 text-sm text-panel transition-colors hover:bg-accent hover:text-[#050608] sm:inline-flex"
           >
             Start a project
-            <svg
-              viewBox="0 0 24 24"
-              className="size-4 fill-none stroke-current stroke-[1.8] transition group-hover:rotate-45"
-              aria-hidden="true"
-            >
-              <path d="M7 17 17 7M9 7h8v8" />
-            </svg>
+            <ArrowUpRight aria-hidden="true" className="size-4 transition group-hover:rotate-45" />
           </Link>
           <ThemeToggle />
           <button
@@ -120,7 +115,8 @@ export default function Header() {
             </Link>
           ))}
         </nav>
-        <a href={`mailto:${site.email}`} className="mt-2 block border-t border-line px-4 pb-2 pt-4 text-base text-ink">
+        <a href={`mailto:${site.email}`} className="mt-2 flex items-center gap-3 border-t border-line px-4 pb-2 pt-4 text-base text-ink">
+          <Mail aria-hidden="true" className="size-[18px]" strokeWidth={1.7} />
           {site.email}
         </a>
       </div>

@@ -1,10 +1,11 @@
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import Services from "@/components/Services";
 import CardStrip from "@/components/CardStrip";
 import HeroVisual from "@/components/HeroVisual";
 import Words from "@/components/Words";
 import { CtaPanel, ExploreLink, Marquee, SectionHead } from "@/components/blocks";
-import { NumRow, O, card, panel, pillBtn } from "@/components/ui";
+import { IconRow, IconTile, O, card, panel, pillBtn } from "@/components/ui";
 import { asset, srcSet } from "@/lib/asset";
 import { disciplines, industries, process, services, values, work } from "@/lib/content";
 
@@ -37,9 +38,7 @@ export default function Home() {
               </Link>
               <Link className="group inline-flex items-center gap-2 text-sm text-ink hover:text-ink" href="/expertise/">
                 Explore our expertise
-                <span aria-hidden="true" className="transition group-hover:translate-x-1">
-                  →
-                </span>
+                <ArrowRight aria-hidden="true" className="size-4 shrink-0 transition group-hover:translate-x-1" />
               </Link>
             </div>
           </div>
@@ -51,18 +50,18 @@ export default function Home() {
         {/* disciplines strip — glides left as you scroll */}
         <div className="mt-12 lg:mt-6">
           <CardStrip label="Sonnara Labs services">
-            {services.map((s, i) => (
+            {services.map((s) => (
               <Link
                 key={s.id}
                 href={`/expertise/${s.id}/`}
                 className={`reveal ${card} group flex w-[280px] shrink-0 flex-col gap-4 hover:-translate-y-1.5 hover:shadow-xl sm:w-[340px]`}
               >
-                <NumRow n={pad(i)} tag={s.short} />
+                <IconRow icon={s.icon} tag={s.short} />
                 <img src={asset(s.img)} srcSet={srcSet(s.img)} sizes="340px" alt="" loading="lazy" className="aspect-[16/8] w-full rounded-xl object-cover object-left" />
                 <span className="text-2xl leading-tight tracking-[-0.02em]">{s.title}</span>
                 <span className="text-sm leading-relaxed text-muted">{s.tagline}</span>
-                <span className="mt-auto flex items-center gap-2 pt-2 text-xs text-muted transition group-hover:text-accent">
-                  Learn more <span aria-hidden="true">→</span>
+                <span className="mt-auto flex items-center gap-2 pt-2 text-[13px] text-ink">
+                  Learn more <ArrowRight aria-hidden="true" className="size-4 shrink-0 transition group-hover:translate-x-1" />
                 </span>
               </Link>
             ))}
@@ -99,10 +98,10 @@ export default function Home() {
             </div>
           </figure>
           <div className="grid gap-4" data-stagger="100">
-            {values.map((v, i) => (
+            {values.map((v) => (
               <div key={v.title} className={`reveal ${card} hover:translate-x-1`}>
-                <NumRow n={pad(i)} />
-                <h3 className="mt-6 text-2xl tracking-[-0.02em]">{v.title}</h3>
+                <IconTile icon={v.icon} />
+                <h3 className="mt-5 text-2xl tracking-[-0.02em]">{v.title}</h3>
                 <p className="mt-2 text-[13px] leading-relaxed text-muted">{v.text}</p>
               </div>
             ))}
@@ -150,13 +149,13 @@ export default function Home() {
           cta="See all work"
         />
         <div className="grid gap-4 md:grid-cols-2" data-stagger="120">
-          {work.slice(0, 3).map((w, i) => (
+          {work.slice(0, 3).map((w) => (
             <Link
               key={w.title}
               href="/work/"
               className={`reveal group ${card} flex flex-col gap-4 ${w.wide ? "md:col-span-2" : ""}`}
             >
-              <NumRow n={pad(i)} tag={w.kicker} />
+              <IconRow icon={w.icon} tag={w.kicker} />
               <span className={`relative block overflow-hidden rounded-2xl ${w.wide ? "aspect-[21/9]" : "aspect-[4/3]"}`}>
                 <img
                   src={asset(w.img)} srcSet={srcSet(w.img)} sizes="(min-width: 1024px) 60vw, 100vw"
@@ -174,7 +173,7 @@ export default function Home() {
                   aria-hidden="true"
                   className="grid size-11 shrink-0 place-items-center rounded-full border border-line transition group-hover:rotate-45 group-hover:border-ink group-hover:bg-ink group-hover:text-panel"
                 >
-                  ↗
+                  <ArrowUpRight className="size-[18px]" strokeWidth={1.7} />
                 </span>
               </span>
             </Link>
@@ -193,10 +192,13 @@ export default function Home() {
         />
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5" data-stagger="90">
           {process.map((p, i) => (
-            <li key={p.title} className={`reveal ${card} group flex min-h-[250px] flex-col hover:-translate-y-1.5 hover:bg-accent-soft`}>
-              <span className="text-[22px] leading-none">{pad(i)}</span>
-              <span className="mt-4 h-px w-8 bg-ink/30 transition-all duration-500 group-hover:w-full group-hover:bg-accent" />
-              <h3 className="mb-2 mt-auto pt-10 text-3xl tracking-[-0.03em]">{p.title}</h3>
+            <li key={p.title} className={`reveal ${card} group flex min-h-[230px] flex-col hover:-translate-y-1.5 hover:bg-accent-soft`}>
+              <span className="flex items-center justify-between">
+                <IconTile icon={p.icon} className="group-hover:bg-panel" />
+                <span className="text-sm text-muted">{pad(i)}</span>
+              </span>
+              <span className="mt-5 h-px w-8 bg-ink/30 transition-all duration-500 group-hover:w-full group-hover:bg-accent" />
+              <h3 className="mb-2 mt-8 text-3xl tracking-[-0.03em]">{p.title}</h3>
               <p className="text-[13px] leading-relaxed text-muted">{p.text}</p>
             </li>
           ))}
@@ -232,7 +234,7 @@ export default function Home() {
           cta="Explore industries"
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-stagger="80">
-          {industries.map((it, i) => (
+          {industries.map((it) => (
             <Link
               key={it.id}
               href={`/industries/#${it.id}`}
@@ -246,8 +248,8 @@ export default function Home() {
               />
               <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10 opacity-0 transition duration-700 group-hover:opacity-100" />
               <span className="relative block transition-colors duration-500 group-hover:text-white">
-                <span className="text-[22px] leading-none">{pad(i)}</span>
-                <span className="mb-2 mt-12 block text-xl leading-snug tracking-[-0.02em]">{it.title}</span>
+                <IconTile icon={it.icon} className="group-hover:bg-white/20 group-hover:text-white" />
+                <span className="mb-2 mt-9 block text-xl leading-snug tracking-[-0.02em]">{it.title}</span>
                 <span className="block text-[13px] leading-relaxed text-muted transition-colors duration-500 group-hover:text-white/80">
                   {it.text}
                 </span>

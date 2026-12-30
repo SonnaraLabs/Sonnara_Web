@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react";
 import { gem, ring, viewBox } from "./mark-paths";
 
 /** Shared Tailwind class recipes. */
@@ -15,12 +16,21 @@ export function Label({ children, className = "" }: { children: React.ReactNode;
   return <p className={`reveal mb-5 text-[13px] text-muted ${className}`}>{children}</p>;
 }
 
-/** "01   Tag" row used on cards. */
-export function NumRow({ n, tag }: { n: string; tag?: string }) {
+/** Line icon on a soft accent tile. Decoration: the words beside it carry the meaning. */
+export function IconTile({ icon: Icon, className = "" }: { icon: LucideIcon; className?: string }) {
   return (
-    <span className="flex items-baseline gap-3">
-      <span className="text-[22px] leading-none text-ink">{n}</span>
-      {tag && <span className="text-xs text-muted">{tag}</span>}
+    <span aria-hidden="true" className={`grid size-11 shrink-0 place-items-center rounded-[14px] bg-accent-soft text-ink transition-colors ${className}`}>
+      <Icon className="size-[21px]" strokeWidth={1.7} />
+    </span>
+  );
+}
+
+/** Icon tile with a small label, used at the top of cards. */
+export function IconRow({ icon, tag }: { icon: LucideIcon; tag?: string }) {
+  return (
+    <span className="flex items-center gap-3">
+      <IconTile icon={icon} />
+      {tag && <span className="text-[13px] text-muted">{tag}</span>}
     </span>
   );
 }

@@ -1,3 +1,4 @@
+import { ArrowUpRight, Mail } from "lucide-react";
 import Link from "next/link";
 import Logo from "./Logo";
 import { panel } from "./ui";
@@ -36,10 +37,12 @@ export default function Footer() {
         ))}
         <div className="flex flex-col gap-3">
           <p className="mb-1 text-[13px] text-muted">Contact</p>
-          <a href={`mailto:${site.email}`} className={linkCls}>
+          <a href={`mailto:${site.email}`} className={`inline-flex items-center gap-2.5 ${linkCls}`}>
+            <Mail aria-hidden="true" className="size-[17px]" strokeWidth={1.7} />
             {site.email}
           </a>
-          <Link href="/contact/" className={linkCls}>
+          <Link href="/contact/" className={`inline-flex items-center gap-2.5 ${linkCls}`}>
+            <ArrowUpRight aria-hidden="true" className="size-[17px]" strokeWidth={1.7} />
             Start a project
           </Link>
         </div>

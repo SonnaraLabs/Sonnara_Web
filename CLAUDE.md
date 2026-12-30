@@ -44,7 +44,8 @@ There are no tests and no linter. Run `npm run build` before committing, then ch
 ## Styling
 
 - Use the theme tokens (`bg-page`, `bg-panel`, `bg-card`, `text-ink`, `text-muted`, `border-line`, `accent`), not fixed colours. They switch with the theme through `data-theme` on `<html>`.
-- Reuse `panel`, `card`, `pillBtn`, `iconBtn`, `NumRow` and `Mark` from `components/ui.tsx`, and `PageHero`, `SectionHead`, `ExploreLink` and `CtaPanel` from `components/blocks.tsx`.
+- Icons come from `lucide-react`, never typed characters such as → or ✓. Each entry in `lib/content.ts` names its own `icon`. Icons are decoration, so mark them `aria-hidden` and keep the words.
+- Reuse `panel`, `card`, `pillBtn`, `iconBtn`, `IconTile`, `IconRow` and `Mark` from `components/ui.tsx`, and `PageHero`, `SectionHead`, `ExploreLink` and `CtaPanel` from `components/blocks.tsx`.
 - `--accent` in `app/globals.css` recolours the site and the inline logo. The files in `public/brand/`, `public/icon.png` and the `.orb` gradient have their own colour values.
 - `components/mark-paths.ts` is generated. Edit `scripts/make-logos.py` instead.
 

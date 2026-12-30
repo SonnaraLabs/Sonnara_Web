@@ -1,8 +1,9 @@
+import { Check, MessageCircleQuestionMark, PackageCheck } from "lucide-react";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Words from "@/components/Words";
 import { CtaPanel, PageHero, SectionHead } from "@/components/blocks";
-import { NumRow, card, panel } from "@/components/ui";
+import { IconRow, IconTile, card, panel } from "@/components/ui";
 import { differences, process } from "@/lib/content";
 
 export const metadata: Metadata = pageMeta({
@@ -30,8 +31,8 @@ export default function ApproachPage() {
           {process.map((p, i) => (
             <li key={p.title} className="reveal">
               <a href={`#stage-${i + 1}`} className="group block rounded-2xl bg-card px-1 py-3 text-center transition hover:bg-ink hover:text-panel sm:p-5">
-                <span className="block text-xs text-muted group-hover:text-panel/75">{pad(i)}</span>
-                <span className="mt-1 block text-[13px] sm:text-xl">{p.title}</span>
+                <p.icon aria-hidden="true" className="mx-auto size-5 sm:size-6" strokeWidth={1.6} />
+                <span className="mt-2 block text-[13px] sm:text-xl">{p.title}</span>
               </a>
             </li>
           ))}
@@ -57,7 +58,7 @@ export default function ApproachPage() {
             </div>
             <div className="grid gap-4 sm:grid-cols-2" data-stagger="100">
               <div className={`reveal ${card} sm:p-8`}>
-                <p className="mb-5 text-[13px] text-muted">Questions we answer</p>
+                <p className="mb-6"><IconRow icon={MessageCircleQuestionMark} tag="Questions we answer" /></p>
                 <ul className="space-y-4">
                   {p.questions.map((q) => (
                     <li key={q} className="text-xl leading-snug tracking-[-0.01em]">
@@ -67,11 +68,11 @@ export default function ApproachPage() {
                 </ul>
               </div>
               <div className={`reveal ${card} sm:p-8`}>
-                <p className="mb-5 text-[13px] text-muted">What comes out of it</p>
+                <p className="mb-6"><IconRow icon={PackageCheck} tag="What comes out of it" /></p>
                 <ul className="space-y-3">
                   {p.outputs.map((o) => (
                     <li key={o} className="flex gap-3 text-[15px]">
-                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
+                      <Check aria-hidden="true" className="mt-0.5 size-[18px] shrink-0 text-accent" />
                       {o}
                     </li>
                   ))}
@@ -95,10 +96,10 @@ export default function ApproachPage() {
           lede="These four habits shape every decision, from the first sketch to the latest update."
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger="90">
-          {differences.map((d, i) => (
+          {differences.map((d) => (
             <div key={d.title} className={`reveal ${card} min-h-[240px] hover:-translate-y-1.5 hover:bg-accent-soft`}>
-              <NumRow n={pad(i)} />
-              <h3 className="mt-12 text-xl tracking-[-0.02em]">{d.title}</h3>
+              <IconTile icon={d.icon} />
+              <h3 className="mt-10 text-xl tracking-[-0.02em]">{d.title}</h3>
               <p className="mt-2 text-[13px] leading-relaxed text-muted">{d.text}</p>
             </div>
           ))}

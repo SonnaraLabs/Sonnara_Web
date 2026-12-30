@@ -1,8 +1,9 @@
+import { CircleQuestionMark, Search, UsersRound } from "lucide-react";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Words from "@/components/Words";
 import { CtaPanel, PageHero, SectionHead } from "@/components/blocks";
-import { Mark, NumRow, card, panel } from "@/components/ui";
+import { IconRow, IconTile, Mark, card, panel } from "@/components/ui";
 import { asset, srcSet } from "@/lib/asset";
 import { differences, values } from "@/lib/content";
 
@@ -11,8 +12,6 @@ export const metadata: Metadata = pageMeta({
   description: "Sonnara Labs is an independent software studio named after the Swahili word for goldsmith. See how we think, what we value and who builds your system.",
   path: "/about/",
 });
-
-const pad = (n: number) => String(n + 1).padStart(2, "0");
 
 export default function AboutPage() {
   return (
@@ -58,7 +57,7 @@ export default function AboutPage() {
             </div>
           </figure>
           <div className={`reveal ${card} flex flex-col sm:p-10`}>
-            <NumRow n="→" tag="How we think" />
+            <IconRow icon={Search} tag="How we think" />
             <h2 className="mt-8 text-3xl leading-snug tracking-[-0.025em] sm:text-4xl">
               The real problem is often one step behind the request.
             </h2>
@@ -72,8 +71,8 @@ export default function AboutPage() {
                 "What do managers need to see?",
                 "What would make the day easier?",
               ].map((q) => (
-                <li key={q} className="reveal flex items-center justify-between py-4 text-[15px]">
-                  {q} <span className="text-accent">→</span>
+                <li key={q} className="reveal flex items-center gap-3 py-4 text-[15px]">
+                  <CircleQuestionMark aria-hidden="true" className="size-[18px] shrink-0 text-accent" strokeWidth={1.7} /> {q}
                 </li>
               ))}
             </ul>
@@ -85,10 +84,10 @@ export default function AboutPage() {
       <section className={panel}>
         <SectionHead label="What we stand for" title="Work with care. Speak plainly. Build to last." />
         <div className="grid gap-4 md:grid-cols-3" data-stagger="120">
-          {values.map((v, i) => (
+          {values.map((v) => (
             <div key={v.title} className={`reveal ${card} min-h-[280px] hover:-translate-y-1.5 hover:bg-accent-soft sm:p-8`}>
-              <NumRow n={pad(i)} />
-              <h3 className="mt-20 text-3xl tracking-[-0.03em]">{v.title}</h3>
+              <IconTile icon={v.icon} />
+              <h3 className="mt-16 text-3xl tracking-[-0.03em]">{v.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{v.text}</p>
             </div>
           ))}
@@ -103,9 +102,9 @@ export default function AboutPage() {
           lede="You deal directly with the people doing the work, from the first call to long after launch."
         />
         <div className="divide-y divide-line border-y border-line">
-          {differences.map((d, i) => (
+          {differences.map((d) => (
             <div key={d.title} className="reveal group grid gap-4 py-8 transition sm:grid-cols-[6rem_1fr_1.2fr] sm:items-center">
-              <span className="text-4xl font-light text-muted transition group-hover:text-accent">{pad(i)}</span>
+              <IconTile icon={d.icon} />
               <h3 className="text-2xl tracking-[-0.02em] transition group-hover:translate-x-2 sm:text-3xl">{d.title}</h3>
               <p className="text-[15px] leading-relaxed text-muted">{d.text}</p>
             </div>
@@ -133,7 +132,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div className={`reveal ${card} flex flex-col justify-between sm:p-10`}>
-            <NumRow n="↗" tag="Our model" />
+            <IconRow icon={UsersRound} tag="Our model" />
             <p className="mt-10 text-xl leading-relaxed tracking-[-0.01em]">
               We keep the core team small and bring in trusted specialists when a project needs them. You get the right
               skills without paying for layers you never meet.

@@ -1,3 +1,5 @@
+import { AppWindow, ArrowLeftRight, BedDouble, Blocks, BriefcaseBusiness, ChartColumn, ClipboardCheck, CodeXml, ConciergeBell, CreditCard, Gem, HandCoins, Hospital, KeyRound, Landmark, Lightbulb, MessageCircle, MessagesSquare, PencilLine, PencilRuler, Plug, RefreshCw, Rocket, ServerCog, ShieldCheck, ShoppingBag, Smartphone, Stethoscope, Users, Workflow } from "lucide-react";
+
 /* All site copy lives here. No clients, results or credentials are invented. */
 
 export const disciplines = ["Microfinance", "CRM", "AI workflows", "Hospitals", "Hotels", "Payments", "ERP"];
@@ -6,6 +8,7 @@ export const services = [
   {
     id: "microfinance",
     short: "Lend",
+    icon: HandCoins,
     title: "Microfinance & Lending Systems",
     tagline: "Every loan, repayment and shilling accounted for.",
     img: "/images/loans.webp",
@@ -23,6 +26,7 @@ export const services = [
   {
     id: "crm",
     short: "Manage",
+    icon: Users,
     title: "CRM & Business Systems",
     tagline: "Customers, sales and operations in one place.",
     img: "/images/crm.webp",
@@ -39,6 +43,7 @@ export const services = [
   {
     id: "ai",
     short: "Automate",
+    icon: Workflow,
     title: "AI Workflows & Integration",
     tagline: "Routine work handled, with your people in charge.",
     img: "/images/ai.webp",
@@ -56,6 +61,7 @@ export const services = [
   {
     id: "systems",
     short: "Operate",
+    icon: Hospital,
     title: "Hospital & Hotel Systems",
     tagline: "Your whole operation, on one screen.",
     img: "/images/health.webp",
@@ -72,6 +78,7 @@ export const services = [
   {
     id: "payments",
     short: "Connect",
+    icon: CreditCard,
     title: "Payments & Integrations",
     tagline: "Money and data, moving safely.",
     img: "/images/payments.webp",
@@ -89,6 +96,7 @@ export const services = [
   {
     id: "platforms",
     short: "Build",
+    icon: AppWindow,
     title: "Web Platforms & E-commerce",
     tagline: "Fast, clear and built to grow.",
     img: "/images/platform.webp",
@@ -105,6 +113,7 @@ export const services = [
   {
     id: "infrastructure",
     short: "Run",
+    icon: ServerCog,
     title: "Infrastructure & Support",
     tagline: "Quietly dependable, every day.",
     img: "/images/infrastructure.webp",
@@ -125,6 +134,7 @@ export const work = [
     img: "/images/loans.webp",
     alt: "Illustration of a loan portfolio with repayment progress",
     kicker: "Microfinance & lending",
+    icon: HandCoins,
     title: "The whole loan book, in view.",
     tags: "Loans · Savings · Collections",
     text: "Applications, approvals, repayments and arrears across every branch, with reports that stand up to an audit.",
@@ -134,6 +144,7 @@ export const work = [
     img: "/images/crm.webp",
     alt: "Illustration of a CRM sales pipeline",
     kicker: "CRM & business systems",
+    icon: Users,
     title: "No customer forgotten.",
     tags: "Pipeline · Follow-ups · Quotations",
     text: "Every contact, conversation and quotation in one place, with a clear next step for each.",
@@ -142,6 +153,7 @@ export const work = [
     img: "/images/payments.webp",
     alt: "Illustration of a mobile payment and a matched transaction list",
     kicker: "Payments & fintech",
+    icon: CreditCard,
     title: "Paid, matched, done.",
     tags: "Gateways · Reconciliation · Escrow",
     text: "Payment flows that record every transaction once and match it to the right invoice.",
@@ -150,6 +162,7 @@ export const work = [
     img: "/images/ai.webp",
     alt: "Illustration of an AI workflow reading an invoice and waiting for approval",
     kicker: "AI workflows",
+    icon: Workflow,
     title: "The paperwork, already prepared.",
     tags: "Documents · Assistants · Approvals",
     text: "AI reads incoming documents, fills in the details and passes them to the right person to approve.",
@@ -158,6 +171,7 @@ export const work = [
     img: "/images/health.webp",
     alt: "Illustration of a hospital ward overview",
     kicker: "Healthcare systems",
+    icon: Hospital,
     title: "More time for patients.",
     tags: "Wards · Pharmacy · Billing",
     text: "Clear records for wards, pharmacy, laboratory and billing, with access limited to the right people.",
@@ -166,6 +180,7 @@ export const work = [
     img: "/images/hotel.webp",
     alt: "Illustration of a hotel room calendar with bookings",
     kicker: "Hospitality systems",
+    icon: BedDouble,
     title: "Every room, at a glance.",
     tags: "Bookings · Billing · Reports",
     text: "Reservations, rooms, restaurant bills and reports in one place, from check-in to checkout.",
@@ -174,6 +189,7 @@ export const work = [
     img: "/images/shop.webp",
     alt: "Illustration of an online fabric shop",
     kicker: "E-commerce",
+    icon: ShoppingBag,
     title: "A storefront worth visiting.",
     tags: "Catalogue · Checkout · Orders",
     text: "Online shops that look right on any phone and stay simple to run.",
@@ -182,6 +198,7 @@ export const work = [
     img: "/images/platform.webp",
     alt: "Illustration of a business dashboard with activity charts",
     kicker: "Business platforms",
+    icon: ChartColumn,
     title: "Decisions, made easier.",
     tags: "Portals · Dashboards · Tools",
     text: "Internal tools and portals that replace scattered spreadsheets with one reliable source.",
@@ -190,6 +207,7 @@ export const work = [
     img: "/images/code.webp",
     alt: "Illustration of payment code in an editor",
     kicker: "APIs & integrations",
+    icon: Plug,
     title: "Systems that talk to each other.",
     tags: "APIs · Automation · Data",
     text: "Well-documented connections between the tools you already use and the ones you need next.",
@@ -223,30 +241,35 @@ export const formats = [
 export const process = [
   {
     title: "Listen",
+    icon: MessagesSquare,
     text: "Learn how your business works today, where time is lost and what success would look like.",
     questions: ["What slows your team down?", "Who will use this every day?", "What must never go wrong?"],
     outputs: ["Project brief", "Process map", "Priorities & risks", "Clear estimate"],
   },
   {
     title: "Design",
+    icon: PencilRuler,
     text: "Shape the screens, data and structure, and let you try them before anything is built.",
     questions: ["What is the simplest way to do this?", "What does each person need to see?", "Will it still fit in three years?"],
     outputs: ["Clickable prototype", "Data model", "Technical plan", "Agreed scope"],
   },
   {
     title: "Build",
+    icon: CodeXml,
     text: "Develop in short stages with regular demos, so you always see real progress.",
     questions: ["Does it work the way you expected?", "Is it fast on a normal phone?", "Is it tested?"],
     outputs: ["Working software at each stage", "Automated tests", "Integrations", "Documentation"],
   },
   {
     title: "Launch",
+    icon: Rocket,
     text: "Move your data, train your people and go live with a plan for the first busy days.",
     questions: ["Is the data correct?", "Is every user ready?", "What if we need to step back?"],
     outputs: ["Live system", "Moved & checked data", "Trained staff", "Backups & monitoring"],
   },
   {
     title: "Refine",
+    icon: RefreshCw,
     text: "Watch how the system is used, fix what gets in the way and keep improving it.",
     questions: ["What are people asking for?", "What can be faster?", "What should come next?"],
     outputs: ["Support", "Security updates", "Improvements", "Regular reviews"],
@@ -257,6 +280,7 @@ export const industries = [
   {
     id: "microfinance",
     title: "Microfinance & SACCOs",
+    icon: Landmark,
     text: "Loan and savings systems for microfinance institutions, SACCOs, credit unions and digital lenders.",
     img: "/images/glass_tower.webp",
     alt: "Glass office tower reflecting clouds",
@@ -266,6 +290,7 @@ export const industries = [
   {
     id: "healthcare",
     title: "Healthcare",
+    icon: Stethoscope,
     text: "Patient records, wards, pharmacy, laboratory and billing for hospitals and clinics.",
     img: "/images/health.webp",
     alt: "Illustration of a hospital ward overview",
@@ -275,6 +300,7 @@ export const industries = [
   {
     id: "hospitality",
     title: "Hospitality & tourism",
+    icon: ConciergeBell,
     text: "Reservations, room management, restaurant billing and reports for hotels, lodges and restaurants.",
     img: "/images/coastal_resort.webp",
     alt: "Aerial view of a coastal resort and beachfront",
@@ -284,6 +310,7 @@ export const industries = [
   {
     id: "finance",
     title: "Payments & forex",
+    icon: ArrowLeftRight,
     text: "Payment platforms, forex bureau systems and transaction tools with a full audit trail.",
     img: "/images/payments.webp",
     alt: "Illustration of a mobile payment and a matched transaction list",
@@ -293,6 +320,7 @@ export const industries = [
   {
     id: "retail",
     title: "Retail & e-commerce",
+    icon: ShoppingBag,
     text: "Online shops, catalogues, stock and order management for brands and suppliers.",
     img: "/images/shop.webp",
     alt: "Illustration of an online fabric shop",
@@ -302,6 +330,7 @@ export const industries = [
   {
     id: "business",
     title: "Companies & sales teams",
+    icon: BriefcaseBusiness,
     text: "CRM, ERP and automation for teams that have outgrown spreadsheets.",
     img: "/images/crm.webp",
     alt: "Illustration of a CRM sales pipeline",
@@ -311,20 +340,20 @@ export const industries = [
 ];
 
 export const differences = [
-  { title: "Simple before clever", text: "We choose the clearest solution that does the job, because someone has to live with it for years." },
-  { title: "Design and code together", text: "The people who design your screens also build them, so nothing gets lost in between." },
-  { title: "Made for real conditions", text: "Slow connections, older phones and power cuts are part of the plan from the start." },
-  { title: "Yours to keep", text: "You receive the source code, the documentation and the access. You are never locked in." },
+  { title: "Simple before clever", icon: Lightbulb, text: "We choose the clearest solution that does the job, because someone has to live with it for years." },
+  { title: "Design and code together", icon: Blocks, text: "The people who design your screens also build them, so nothing gets lost in between." },
+  { title: "Made for real conditions", icon: Smartphone, text: "Slow connections, older phones and power cuts are part of the plan from the start." },
+  { title: "Yours to keep", icon: KeyRound, text: "You receive the source code, the documentation and the access. You are never locked in." },
 ];
 
 export const values = [
-  { title: "Work with care", text: "Details matter, including the ones only another engineer would ever notice." },
-  { title: "Speak plainly", text: "You will always know what we are building, why, and what it costs." },
-  { title: "Build to last", text: "Good software should be as easy to change in five years as it is on launch day." },
+  { title: "Work with care", icon: Gem, text: "Details matter, including the ones only another engineer would ever notice." },
+  { title: "Speak plainly", icon: MessageCircle, text: "You will always know what we are building, why, and what it costs." },
+  { title: "Build to last", icon: ShieldCheck, text: "Good software should be as easy to change in five years as it is on launch day." },
 ];
 
 export const nextSteps = [
-  { title: "Tell us what you need", text: "A few lines are enough: what you do, what is not working and any key dates." },
-  { title: "We talk it through", text: "We ask questions, look at how you work today and suggest the simplest way forward." },
-  { title: "You get a clear plan", text: "You receive the scope, the stages, the timeline and the cost before any work begins." },
+  { title: "Tell us what you need", icon: PencilLine, text: "A few lines are enough: what you do, what is not working and any key dates." },
+  { title: "We talk it through", icon: MessagesSquare, text: "We ask questions, look at how you work today and suggest the simplest way forward." },
+  { title: "You get a clear plan", icon: ClipboardCheck, text: "You receive the scope, the stages, the timeline and the cost before any work begins." },
 ];
